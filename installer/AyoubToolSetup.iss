@@ -5,7 +5,7 @@
 ; =============================================================================
 
 #define MyAppName "Ayoub Tool"
-#define MyAppVersion "2.0.0"
+#define MyAppVersion "2.1.0"
 #define MyAppPublisher "Ayoub Al-Khatib — Al-Ayoubi Communications Center"
 #define MyAppURL "https://ayoub-alkhatib.netlify.app/"
 #define MyAppExeName "AyoubTool.exe"

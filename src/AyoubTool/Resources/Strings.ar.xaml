@@ -1,24 +1,158 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Header & Navigation -->
     <sys:String x:Key="AppSubtitle">منظومة أيوب الخطيب للسوفت وير — ayoub-alkhatib.netlify.app</sys:String>
-    <sys:String x:Key="ConnectedDeviceLabel">الجهاز المتصل:</sys:String>
-    <sys:String x:Key="BtnRefreshPorts">🔄 تحديث</sys:String>
-    <sys:String x:Key="BtnWebsite">🌐 الموقع</sys:String>
+    <sys:String x:Key="ConnectedDeviceLabel">الجهاز:</sys:String>
+    <sys:String x:Key="BtnRefreshPorts">تحديث المنافذ</sys:String>
+    <sys:String x:Key="BtnWebsite">الموقع</sys:String>
+    <sys:String x:Key="HotPlugBadge">كشف USB التلقائي: نشط ●</sys:String>
     <sys:String x:Key="SidebarHeader">أقسام السوفت وير</sys:String>
-    <sys:String x:Key="NavAdb">📱  ADB &amp; Fastboot</sys:String>
-    <sys:String x:Key="NavSamsung">🔷  Samsung</sys:String>
-    <sys:String x:Key="NavXiaomi">🟠  Xiaomi</sys:String>
-    <sys:String x:Key="NavHuawei">🔴  Huawei / Honor</sys:String>
-    <sys:String x:Key="NavMtk">🟡  MediaTek (MTK)</sys:String>
-    <sys:String x:Key="NavQcom">🔵  Qualcomm (EDL)</sys:String>
-    <sys:String x:Key="NavSpd">🟣  SPD / Unisoc</sys:String>
-    <sys:String x:Key="NavTools">⚙️  المحركات والتعريفات</sys:String>
-    <sys:String x:Key="NavHistory">📋  سجل الورشة</sys:String>
-    <sys:String x:Key="ConsoleTitle">سجل العمليات المباشر (Console)</sys:String>
+    <sys:String x:Key="NavAdb">[ADB]  ADB &amp; Fastboot</sys:String>
+    <sys:String x:Key="NavSamsung">[SAM]  Samsung</sys:String>
+    <sys:String x:Key="NavXiaomi">[XIA]  Xiaomi</sys:String>
+    <sys:String x:Key="NavHuawei">[HUA]  Huawei / Honor</sys:String>
+    <sys:String x:Key="NavMtk">[MTK]  MediaTek</sys:String>
+    <sys:String x:Key="NavQcom">[QCM]  Qualcomm EDL</sys:String>
+    <sys:String x:Key="NavSpd">[SPD]  SPD / Unisoc</sys:String>
+    <sys:String x:Key="NavTools">[SYS]  المحركات والتعريفات</sys:String>
+    <sys:String x:Key="NavHistory">[LOG]  سجل الورشة</sys:String>
+    <sys:String x:Key="ConsoleTitle">سجل العمليات المباشر</sys:String>
     <sys:String x:Key="BtnSaveLog">حفظ</sys:String>
     <sys:String x:Key="BtnClearLog">مسح</sys:String>
-    <sys:String x:Key="BtnStopOp">⛔ إيقاف العملية الحالية</sys:String>
-    <sys:String x:Key="HotPlugBadge">كشف USB التلقائي: نشط ●</sys:String>
-    <sys:String x:Key="FooterBrand">Ayoub Tool v2.0 Official | أيوب الخطيب — مركز الأيوبي للاتصالات</sys:String>
+    <sys:String x:Key="BtnStopOp">إيقاف العملية الحالية</sys:String>
+    <sys:String x:Key="FooterBrand">Ayoub Tool v2.1 Official | أيوب الخطيب — مركز الأيوبي للاتصالات</sys:String>
+
+    <!-- Common Controls -->
+    <sys:String x:Key="BtnBrowse">اختيار</sys:String>
+    <sys:String x:Key="ColSelect">تحديد</sys:String>
+    <sys:String x:Key="ColFlash">تفليش</sys:String>
+    <sys:String x:Key="ColPartition">القسم</sys:String>
+    <sys:String x:Key="ColType">النوع</sys:String>
+    <sys:String x:Key="ColSize">الحجم</sys:String>
+    <sys:String x:Key="ColAddress">العنوان / الإزاحة</sys:String>
+    <sys:String x:Key="ColFile">الملف</sys:String>
+
+    <!-- 1. ADB & Fastboot -->
+    <sys:String x:Key="AdbPageTitle">قسم ADB &amp; Fastboot — العمليات الشاملة والتشخيص</sys:String>
+    <sys:String x:Key="AdbSecInfoReboot">الفحص والتشخيص وإعادة التشغيل بجميع الأوضاع</sys:String>
+    <sys:String x:Key="BtnAdbInfo">قراءة معلومات ADB</sys:String>
+    <sys:String x:Key="BtnFbInfo">قراءة معلومات Fastboot</sys:String>
+    <sys:String x:Key="BtnBattery">فحص البطارية والتخزين</sys:String>
+    <sys:String x:Key="BtnScreenshot">لقطة شاشة</sys:String>
+    <sys:String x:Key="BtnLogcat">تصدير Logcat</sys:String>
+    <sys:String x:Key="BtnRebootNormal">إعادة تشغيل عادي</sys:String>
+    <sys:String x:Key="BtnRebootFbNormal">إعادة تشغيل Fastboot</sys:String>
+    <sys:String x:Key="AdbSecArabFormat">التعريب الشامل، الفورمات، البوتلودر، وتبديل A/B Slot</sys:String>
+    <sys:String x:Key="LblLocale">اللغة:</sys:String>
+    <sys:String x:Key="ChkRtl">تفعيل اتجاه RTL</sys:String>
+    <sys:String x:Key="ChkRebootAfter">إعادة تشغيل بعد التعريب</sys:String>
+    <sys:String x:Key="BtnArabize">تعريب شامل (ADB)</sys:String>
+    <sys:String x:Key="BtnFormatFb">فورمات Fastboot (-w)</sys:String>
+    <sys:String x:Key="BtnFormatAdb">فورمات ADB Recovery</sys:String>
+    <sys:String x:Key="BtnUnlockBl">فتح البوتلودر</sys:String>
+    <sys:String x:Key="BtnLockBl">قفل البوتلودر</sys:String>
+    <sys:String x:Key="BtnSlotA">تبديل Slot A</sys:String>
+    <sys:String x:Key="BtnSlotB">تبديل Slot B</sys:String>
+    <sys:String x:Key="BtnDebloat">تنظيف التطبيقات الزائدة</sys:String>
+    <sys:String x:Key="BtnChecksum">فحص Checksum لملف</sys:String>
+    <sys:String x:Key="AdbSecFlash">تفليش الأقسام، الإقلاع المؤقت، Sideload، APK، وADB اللاسلكي</sys:String>
+    <sys:String x:Key="BtnFlashPart">تفليش القسم</sys:String>
+    <sys:String x:Key="BtnBootTemp">إقلاع مؤقت</sys:String>
+    <sys:String x:Key="ChkVbmeta">تعطيل Verity &amp; Verification تلقائياً عند تفليش vbmeta</sys:String>
+    <sys:String x:Key="LblInstallApk">تثبيت APK:</sys:String>
+    <sys:String x:Key="BtnInstall">تثبيت</sys:String>
+    <sys:String x:Key="LblWirelessAdb">ADB لاسلكي:</sys:String>
+    <sys:String x:Key="BtnEnable5555">تفعيل 5555</sys:String>
+    <sys:String x:Key="BtnConnect">اتصال</sys:String>
+    <sys:String x:Key="LblCustomCli">أمر مخصص CLI:</sys:String>
+    <sys:String x:Key="BtnRun">تنفيذ</sys:String>
+
+    <!-- 2. Samsung -->
+    <sys:String x:Key="SamPageTitle">قسم Samsung — MTP / Download Mode / محلل tar.md5</sys:String>
+    <sys:String x:Key="SamSecMtp">عمليات MTP / المودم / CSC / التعريب</sys:String>
+    <sys:String x:Key="LblSamCom">منفذ المودم (COM):</sys:String>
+    <sys:String x:Key="BtnSamMtpInfo">فحص MTP / AT</sys:String>
+    <sys:String x:Key="BtnSamCsc">قراءة CSC و Binary/Bit</sys:String>
+    <sys:String x:Key="BtnSamToDl">دخول وضع Download</sys:String>
+    <sys:String x:Key="BtnSamPit">فحص Download + PIT</sys:String>
+    <sys:String x:Key="BtnSamDebloat">تنظيف سامسونج</sys:String>
+    <sys:String x:Key="SamSecFlash">تفليش رومات سامسونج (4 ملفات + فحص MD5 وجدول الأقسام)</sys:String>
+    <sys:String x:Key="BtnVerifyMd5">فحص MD5</sys:String>
+    <sys:String x:Key="ChkAutoReboot">إعادة تشغيل تلقائي</sys:String>
+    <sys:String x:Key="ChkRepartition">إعادة تقسيم الذاكرة (Re-Partition)</sys:String>
+    <sys:String x:Key="BtnSamStartFlash">بدء تفليش جهاز Samsung</sys:String>
+
+    <!-- 3. Xiaomi -->
+    <sys:String x:Key="XiaPageTitle">قسم Xiaomi — Fastboot ROM / ARB / Sideload / EDL</sys:String>
+    <sys:String x:Key="XiaSecRom">تفليش رومات شاومي الرسمية وفحص Anti-Rollback</sys:String>
+    <sys:String x:Key="LblXiaScript">ملف flash_all*.bat:</sys:String>
+    <sys:String x:Key="BtnXiaFlash">تفليش روم شاومي كامل</sys:String>
+    <sys:String x:Key="BtnXiaInfo">فحص الجهاز + ARB</sys:String>
+    <sys:String x:Key="BtnXiaDebloat">إزالة إعلانات MIUI/HyperOS</sys:String>
+    <sys:String x:Key="BtnEnterEdl">إدخال EDL 9008</sys:String>
+    <sys:String x:Key="XiaSecSideload">وضع Mi Assistant / ADB Sideload</sys:String>
+    <sys:String x:Key="LblOtaZip">روم OTA (.zip):</sys:String>
+    <sys:String x:Key="BtnFlashSideload">تفليش Sideload</sys:String>
+
+    <!-- 4. Huawei -->
+    <sys:String x:Key="HuaPageTitle">قسم Huawei / Honor — UPDATE.APP / Fastboot / Kirin COM 1.0</sys:String>
+    <sys:String x:Key="HuaSecApp">محلل ومستخرج UPDATE.APP المدمج</sys:String>
+    <sys:String x:Key="BtnLoadParse">تحميل وتحليل</sys:String>
+    <sys:String x:Key="BtnExtractOnly">استخراج الأقسام فقط</sys:String>
+    <sys:String x:Key="BtnExtractFlash">استخراج وتفليش Fastboot</sys:String>
+    <sys:String x:Key="BtnHuaInfo">قراءة معلومات هواوي</sys:String>
+    <sys:String x:Key="BtnERecovery">دخول eRecovery</sys:String>
+    <sys:String x:Key="BtnPotatoNv">تشغيل PotatoNV (Kirin COM 1.0)</sys:String>
+
+    <!-- 5. MediaTek -->
+    <sys:String x:Key="MtkPageTitle">قسم MediaTek (MTK) — BROM / Preloader / MTKClient</sys:String>
+    <sys:String x:Key="MtkSecFiles">ملفات الفلاشة (Scatter / V6 Loader / Preloader)</sys:String>
+    <sys:String x:Key="LblSinglePart">سحب قسم محدد:</sys:String>
+    <sys:String x:Key="BtnReadPart">سحب القسم</sys:String>
+    <sys:String x:Key="BtnFlashSelected">تفليش الأقسام المحددة</sys:String>
+    <sys:String x:Key="BtnReadGpt">قراءة جدول GPT</sys:String>
+    <sys:String x:Key="BtnFullFormat">فورمات شامل</sys:String>
+    <sys:String x:Key="BtnSafeFormat">فورمات آمن</sys:String>
+    <sys:String x:Key="BtnBackupNvram">نسخ احتياطي NVRAM</sys:String>
+    <sys:String x:Key="BtnBackupBoot">نسخ Boot + Vbmeta</sys:String>
+    <sys:String x:Key="BtnDumpPreloader">سحب Preloader</sys:String>
+
+    <!-- 6. Qualcomm -->
+    <sys:String x:Key="QcmPageTitle">قسم Qualcomm (EDL 9008) — Sahara &amp; Firehose</sys:String>
+    <sys:String x:Key="QcmSecFiles">إعدادات Firehose Loader وملفات XML</sys:String>
+    <sys:String x:Key="LblMemory">الذاكرة:</sys:String>
+    <sys:String x:Key="BtnQcmFlash">تفليش فلاشة XML</sys:String>
+    <sys:String x:Key="BtnQcmFormat">فورمات EDL 9008</sys:String>
+    <sys:String x:Key="BtnBackupEfs">نسخ احتياطي EFS</sys:String>
+    <sys:String x:Key="BtnDumpRaw">سحب فلاشة RawProgram</sys:String>
+
+    <!-- 7. SPD / Unisoc -->
+    <sys:String x:Key="SpdPageTitle">قسم SPD / Unisoc (Spreadtrum) — محلل PAC و spd_dump</sys:String>
+    <sys:String x:Key="SpdSecFiles">حزمة الفلاشة (.pac) وملفات الإقلاع FDL1 / FDL2</sys:String>
+    <sys:String x:Key="BtnSpdFlashPac">فك وتفليش PAC</sys:String>
+    <sys:String x:Key="BtnSpdUnpackPac">فك PAC فقط</sys:String>
+    <sys:String x:Key="BtnSpdReadParts">قراءة جدول الأقسام</sys:String>
+    <sys:String x:Key="BtnSpdBackupNv">نسخ احتياطي NV</sys:String>
+    <sys:String x:Key="BtnSpdFormat">فورمات SPD</sys:String>
+
+    <!-- 8. Tools & Drivers -->
+    <sys:String x:Key="ToolsPageTitle">مدير المحركات مفتوحة المصدر وتعريفات USB</sys:String>
+    <sys:String x:Key="BtnInstallPt">تثبيت Android Platform-Tools تلقائياً</sys:String>
+    <sys:String x:Key="BtnRefreshEngines">إعادة فحص المحركات</sys:String>
+    <sys:String x:Key="BtnAutoInstall">تثبيت تلقائي</sys:String>
+    <sys:String x:Key="BtnSource">المصدر</sys:String>
+    <sys:String x:Key="DriversHeader">تعريفات USB الرسمية المطلوبة للورشة</sys:String>
+    <sys:String x:Key="BtnDownloadDriver">تحميل التعريف</sys:String>
+
+    <!-- 9. Workshop History -->
+    <sys:String x:Key="HistPageTitle">سجل عمليات الورشة — مركز الأيوبي للاتصالات</sys:String>
+    <sys:String x:Key="BtnExportCsv">تصدير السجل إلى Excel (CSV)</sys:String>
+    <sys:String x:Key="BtnClearHistory">مسح السجل</sys:String>
+    <sys:String x:Key="ColDate">التاريخ والوقت</sys:String>
+    <sys:String x:Key="ColModule">القسم</sys:String>
+    <sys:String x:Key="ColOperation">العملية</sys:String>
+    <sys:String x:Key="ColDevice">الجهاز / المنفذ</sys:String>
+    <sys:String x:Key="ColStatus">الحالة</sys:String>
+    <sys:String x:Key="ColDuration">المدة</sys:String>
 </ResourceDictionary>

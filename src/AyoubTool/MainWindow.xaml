@@ -2,10 +2,12 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:conv="clr-namespace:AyoubTool.Converters"
-        Title="Ayoub Tool v2.0 — أداة أيوب للسوفت وير | ayoub-alkhatib.netlify.app"
+        Title="Ayoub Tool v2.1 — ayoub-alkhatib.netlify.app"
         Icon="Assets/app_icon.ico"
-        Height="840" Width="1380" MinHeight="700" MinWidth="1120"
+        Width="1180" Height="680" MinWidth="900" MinHeight="560"
         WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        ResizeMode="CanResizeWithGrip"
         Background="{StaticResource BgDeepBrush}"
         FlowDirection="{Binding AppFlowDirection}">
 
@@ -17,14 +19,14 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="68"/>
+            <RowDefinition Height="Auto" MinHeight="76"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="34"/>
+            <RowDefinition Height="32"/>
         </Grid.RowDefinitions>
 
-        <!-- ==================== TOP BRAND HEADER ==================== -->
+        <!-- ==================== TOP BRAND HEADER (AUTO HEIGHT — NEVER CLIPS) ==================== -->
         <Border Grid.Row="0" Background="{StaticResource BgSurfaceBrush}"
-                BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="18,8">
+                BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="16,10">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -34,26 +36,31 @@
 
                 <!-- Brand Logo & Name -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Image Source="Assets/app_icon.png" Width="44" Height="44" Margin="0,0,12,0"/>
+                    <Image Source="Assets/app_icon.png" Width="46" Height="46" Margin="0,0,12,0" VerticalAlignment="Center"/>
                     <StackPanel VerticalAlignment="Center">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="Ayoub Tool" FontSize="20" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Ayoub Tool" FontSize="19" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                             <Border Background="#111827" BorderBrush="{StaticResource CyanAccentBrush}" BorderThickness="1"
-                                    CornerRadius="6" Padding="7,1" Margin="8,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="v2.0 Pro" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CyanAccentBrush}"/>
+                                    CornerRadius="6" Padding="7,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="v2.1 Pro" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CyanAccentBrush}"/>
                             </Border>
                         </StackPanel>
-                        <TextBlock Text="{DynamicResource AppSubtitle}" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"/>
+                        <TextBlock Text="{DynamicResource AppSubtitle}" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
                     </StackPanel>
                 </StackPanel>
 
-                <!-- Connected Device Bar -->
-                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <TextBlock Text="{DynamicResource ConnectedDeviceLabel}" VerticalAlignment="Center" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,8,0"/>
-                    <ComboBox Width="340" Height="34" ItemsSource="{Binding ConnectedDevices}" SelectedItem="{Binding SelectedDevice}"
+                <!-- Connected Device Bar (Responsive) -->
+                <Grid Grid.Column="1" Margin="16,0" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*" MaxWidth="340"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{DynamicResource ConnectedDeviceLabel}" VerticalAlignment="Center" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,8,0"/>
+                    <ComboBox Grid.Column="1" MinWidth="160" Height="34" ItemsSource="{Binding ConnectedDevices}" SelectedItem="{Binding SelectedDevice}"
                               Background="#080B14" Foreground="#080B14" Padding="8,4"/>
-                    <Button Content="{DynamicResource BtnRefreshPorts}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RefreshDevicesCommand}" Margin="8,0,0,0"/>
-                </StackPanel>
+                    <Button Grid.Column="2" Content="{DynamicResource BtnRefreshPorts}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RefreshDevicesCommand}" Margin="8,0,0,0"/>
+                </Grid>
 
                 <!-- Right Actions -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
@@ -61,140 +68,143 @@
                         <TextBlock Text="{DynamicResource HotPlugBadge}" FontSize="11" FontWeight="SemiBold" Foreground="#10B981"/>
                     </Border>
                     <Button Content="{DynamicResource BtnWebsite}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding OpenWebsiteCommand}"/>
-                    <Button Content="{Binding LanguageToggleLabel}" Style="{StaticResource GoldBtnStyle}" Width="58" Command="{Binding ToggleLanguageCommand}"/>
+                    <Button Content="{Binding LanguageToggleLabel}" Style="{StaticResource GoldBtnStyle}" MinWidth="56" Command="{Binding ToggleLanguageCommand}"/>
                 </StackPanel>
             </Grid>
         </Border>
 
-        <!-- ==================== MAIN BODY ==================== -->
+        <!-- ==================== MAIN BODY (RESIZABLE WITH GRIDSPLITTER) ==================== -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="228"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="405"/>
+                <ColumnDefinition Width="215" MinWidth="175" MaxWidth="280"/>
+                <ColumnDefinition Width="*" MinWidth="420"/>
+                <ColumnDefinition Width="4"/>
+                <ColumnDefinition Width="340" MinWidth="240" MaxWidth="560"/>
             </Grid.ColumnDefinitions>
 
             <!-- SIDEBAR NAVIGATION -->
             <Border Grid.Column="0" Background="{StaticResource BgSurfaceBrush}"
-                    BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,1,0" Padding="10,14">
+                    BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,1,0" Padding="10,12">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Text="{DynamicResource SidebarHeader}" FontSize="12" FontWeight="Bold"
-                               Foreground="{StaticResource TextMutedBrush}" Margin="10,0,10,10"/>
+                    <TextBlock DockPanel.Dock="Top" Text="{DynamicResource SidebarHeader}" FontSize="11.5" FontWeight="Bold"
+                               Foreground="{StaticResource TextMutedBrush}" Margin="8,0,8,8"/>
 
-                    <StackPanel DockPanel.Dock="Top">
-                        <Button Content="{DynamicResource NavAdb}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="AdbFastboot"/>
-                        <Button Content="{DynamicResource NavSamsung}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="Samsung"/>
-                        <Button Content="{DynamicResource NavXiaomi}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="Xiaomi"/>
-                        <Button Content="{DynamicResource NavHuawei}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="Huawei"/>
-                        <Button Content="{DynamicResource NavMtk}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="MediaTek"/>
-                        <Button Content="{DynamicResource NavQcom}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="Qualcomm"/>
-                        <Button Content="{DynamicResource NavSpd}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="SpdUnisoc"/>
-                        <Separator Margin="6,12" Background="{StaticResource BorderSubtleBrush}"/>
-                        <Button Content="{DynamicResource NavTools}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="ToolsManager"/>
-                        <Button Content="{DynamicResource NavHistory}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="WorkshopHistory"/>
-                    </StackPanel>
+                    <ScrollViewer DockPanel.Dock="Top" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <Button Content="{DynamicResource NavAdb}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="AdbFastboot"/>
+                            <Button Content="{DynamicResource NavSamsung}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="Samsung"/>
+                            <Button Content="{DynamicResource NavXiaomi}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="Xiaomi"/>
+                            <Button Content="{DynamicResource NavHuawei}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="Huawei"/>
+                            <Button Content="{DynamicResource NavMtk}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="MediaTek"/>
+                            <Button Content="{DynamicResource NavQcom}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="Qualcomm"/>
+                            <Button Content="{DynamicResource NavSpd}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="SpdUnisoc"/>
+                            <Separator Margin="6,10" Background="{StaticResource BorderSubtleBrush}"/>
+                            <Button Content="{DynamicResource NavTools}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="ToolsManager"/>
+                            <Button Content="{DynamicResource NavHistory}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="WorkshopHistory"/>
+                        </StackPanel>
+                    </ScrollViewer>
 
                     <Border DockPanel.Dock="Bottom" VerticalAlignment="Bottom" Background="#080B14"
-                            BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="10">
+                            BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="10" Margin="0,8,0,0">
                         <StackPanel>
                             <TextBlock Text="AK — Ayoub Al-Khatib" FontSize="12" FontWeight="Bold" Foreground="{StaticResource CyanAccentBrush}"/>
-                            <TextBlock Text="ayoub-alkhatib.netlify.app" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
-                            <TextBlock Text="Official Windows Suite v2.0" FontSize="10.5" Foreground="#7854FF" Margin="0,4,0,0"/>
+                            <TextBlock Text="ayoub-alkhatib.netlify.app" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}"/>
+                            <TextBlock Text="Official Windows Suite v2.1" FontSize="10" Foreground="#7854FF" Margin="0,3,0,0"/>
                         </StackPanel>
                     </Border>
                 </DockPanel>
             </Border>
 
             <!-- CENTER WORKSPACE -->
-            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="18">
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Padding="16">
                 <Grid>
 
                     <!-- ==================== 1. ADB & FASTBOOT ==================== -->
                     <StackPanel Visibility="{Binding ActiveModule, Converter={StaticResource ModVis}, ConverterParameter=AdbFastboot}">
-                        <TextBlock Text="ADB &amp; Fastboot — العمليات الشاملة والتشخيص" FontSize="19" FontWeight="Bold" Margin="0,0,0,12"/>
+                        <TextBlock Text="{DynamicResource AdbPageTitle}" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
 
                         <Border Style="{StaticResource CardBorderStyle}">
                             <StackPanel>
-                                <TextBlock Text="الفحص والتشخيص وإعادة التشغيل بجميع الأوضاع" Style="{StaticResource SectionTitleStyle}"/>
+                                <TextBlock Text="{DynamicResource AdbSecInfoReboot}" Style="{StaticResource SectionTitleStyle}"/>
                                 <WrapPanel IsEnabled="{Binding IsNotBusy}">
-                                    <Button Content="قراءة معلومات ADB" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding AdbInfoCommand}"/>
-                                    <Button Content="قراءة معلومات Fastboot" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding FastbootInfoCommand}"/>
-                                    <Button Content="🔋 فحص البطارية والتخزين" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding AdbBatteryStorageCommand}"/>
-                                    <Button Content="📸 لقطة شاشة" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding AdbScreenshotCommand}"/>
-                                    <Button Content="📄 تصدير Logcat" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding AdbLogcatCommand}"/>
-                                    <Button Content="إعادة تشغيل عادي" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RebootCommand}" CommandParameter="adb:normal"/>
+                                    <Button Content="{DynamicResource BtnAdbInfo}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding AdbInfoCommand}"/>
+                                    <Button Content="{DynamicResource BtnFbInfo}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding FastbootInfoCommand}"/>
+                                    <Button Content="{DynamicResource BtnBattery}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding AdbBatteryStorageCommand}"/>
+                                    <Button Content="{DynamicResource BtnScreenshot}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding AdbScreenshotCommand}"/>
+                                    <Button Content="{DynamicResource BtnLogcat}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding AdbLogcatCommand}"/>
+                                    <Button Content="{DynamicResource BtnRebootNormal}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RebootCommand}" CommandParameter="adb:normal"/>
                                     <Button Content="Recovery" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RebootCommand}" CommandParameter="adb:recovery"/>
                                     <Button Content="Bootloader" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RebootCommand}" CommandParameter="adb:bootloader"/>
                                     <Button Content="Fastbootd" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RebootCommand}" CommandParameter="adb:fastbootd"/>
                                     <Button Content="Download" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RebootCommand}" CommandParameter="adb:download"/>
                                     <Button Content="EDL 9008" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RebootCommand}" CommandParameter="adb:edl"/>
-                                    <Button Content="Fastboot Reboot" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RebootCommand}" CommandParameter="fb:normal"/>
+                                    <Button Content="{DynamicResource BtnRebootFbNormal}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RebootCommand}" CommandParameter="fb:normal"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource CardBorderStyle}">
                             <StackPanel>
-                                <TextBlock Text="التعريب الشامل، الفورمات، البوتلودر، وتبديل A/B Slot" Style="{StaticResource SectionTitleStyle}"/>
+                                <TextBlock Text="{DynamicResource AdbSecArabFormat}" Style="{StaticResource SectionTitleStyle}"/>
                                 <WrapPanel VerticalAlignment="Center" Margin="0,0,0,8">
-                                    <TextBlock Text="اللغة:" VerticalAlignment="Center" Margin="4,0"/>
+                                    <TextBlock Text="{DynamicResource LblLocale}" VerticalAlignment="Center" Margin="4,0"/>
                                     <ComboBox Width="105" ItemsSource="{Binding ArabicLocales}" SelectedItem="{Binding SelectedArabLocale}" Margin="4,0"/>
-                                    <CheckBox Content="تفعيل RTL" IsChecked="{Binding ForceRtl}"/>
-                                    <CheckBox Content="إعادة تشغيل بعد التعريب" IsChecked="{Binding RebootAfterArabization}"/>
+                                    <CheckBox Content="{DynamicResource ChkRtl}" IsChecked="{Binding ForceRtl}"/>
+                                    <CheckBox Content="{DynamicResource ChkRebootAfter}" IsChecked="{Binding RebootAfterArabization}"/>
                                 </WrapPanel>
                                 <WrapPanel IsEnabled="{Binding IsNotBusy}">
-                                    <Button Content="🌍 تعريب شامل (ADB)" Style="{StaticResource GoldBtnStyle}" Command="{Binding ArabizeCommand}"/>
-                                    <Button Content="🧹 فورمات Fastboot (-w)" Style="{StaticResource DangerBtnStyle}" Command="{Binding FormatFastbootCommand}"/>
-                                    <Button Content="🧹 فورمات ADB" Style="{StaticResource DangerBtnStyle}" Command="{Binding FormatAdbCommand}"/>
-                                    <Button Content="🔓 فتح البوتلودر" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding UnlockBootloaderCommand}"/>
-                                    <Button Content="🔒 قفل البوتلودر" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding LockBootloaderCommand}"/>
-                                    <Button Content="تبديل Slot A" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding SwitchSlotCommand}" CommandParameter="a"/>
-                                    <Button Content="تبديل Slot B" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding SwitchSlotCommand}" CommandParameter="b"/>
-                                    <Button Content="🧼 تنظيف Bloatware" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding AdbDebloatCommand}" CommandParameter="generic"/>
-                                    <Button Content="🛡️ فحص Checksum لملف" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding VerifyChecksumCommand}"/>
+                                    <Button Content="{DynamicResource BtnArabize}" Style="{StaticResource GoldBtnStyle}" Command="{Binding ArabizeCommand}"/>
+                                    <Button Content="{DynamicResource BtnFormatFb}" Style="{StaticResource DangerBtnStyle}" Command="{Binding FormatFastbootCommand}"/>
+                                    <Button Content="{DynamicResource BtnFormatAdb}" Style="{StaticResource DangerBtnStyle}" Command="{Binding FormatAdbCommand}"/>
+                                    <Button Content="{DynamicResource BtnUnlockBl}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding UnlockBootloaderCommand}"/>
+                                    <Button Content="{DynamicResource BtnLockBl}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding LockBootloaderCommand}"/>
+                                    <Button Content="{DynamicResource BtnSlotA}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding SwitchSlotCommand}" CommandParameter="a"/>
+                                    <Button Content="{DynamicResource BtnSlotB}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding SwitchSlotCommand}" CommandParameter="b"/>
+                                    <Button Content="{DynamicResource BtnDebloat}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding AdbDebloatCommand}" CommandParameter="generic"/>
+                                    <Button Content="{DynamicResource BtnChecksum}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding VerifyChecksumCommand}"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource CardBorderStyle}">
                             <StackPanel>
-                                <TextBlock Text="تفليش الأقسام، الإقلاع المؤقت، Sideload، APK، وADB اللاسلكي" Style="{StaticResource SectionTitleStyle}"/>
+                                <TextBlock Text="{DynamicResource AdbSecFlash}" Style="{StaticResource SectionTitleStyle}"/>
                                 <Grid Margin="0,0,0,6">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <ComboBox Grid.Column="0" ItemsSource="{Binding StandardPartitions}" SelectedItem="{Binding SelectedPartitionName}" Margin="0,0,6,0"/>
                                     <TextBox Grid.Column="1" Text="{Binding FastbootImagePath}" IsReadOnly="True"/>
                                     <Button Grid.Column="2" Content=".img" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="FastbootImg"/>
-                                    <Button Grid.Column="3" Content="⚡ تفليش" Style="{StaticResource GoldBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding FastbootFlashCommand}"/>
-                                    <Button Grid.Column="4" Content="إقلاع مؤقت" Style="{StaticResource SecondaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding FastbootBootTempCommand}"/>
+                                    <Button Grid.Column="3" Content="{DynamicResource BtnFlashPart}" Style="{StaticResource GoldBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding FastbootFlashCommand}"/>
+                                    <Button Grid.Column="4" Content="{DynamicResource BtnBootTemp}" Style="{StaticResource SecondaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding FastbootBootTempCommand}"/>
                                 </Grid>
-                                <CheckBox Content="تعطيل Verity &amp; Verification تلقائياً عند تفليش vbmeta" IsChecked="{Binding DisableVbmetaVerify}" Margin="0,0,0,8"/>
+                                <CheckBox Content="{DynamicResource ChkVbmeta}" IsChecked="{Binding DisableVbmetaVerify}" Margin="0,0,0,8"/>
 
                                 <Grid Margin="0,0,0,6">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <TextBlock Text="OTA Sideload:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding SideloadZipPath}" IsReadOnly="True"/>
                                     <Button Grid.Column="2" Content=".zip" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SideloadZip"/>
-                                    <Button Grid.Column="3" Content="📦 Sideload" Style="{StaticResource PrimaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding AdbSideloadCommand}"/>
+                                    <Button Grid.Column="3" Content="Sideload" Style="{StaticResource PrimaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding AdbSideloadCommand}"/>
                                 </Grid>
 
                                 <Grid Margin="0,0,0,6">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="تثبيت APK:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding ApkPath}" IsReadOnly="True"/>
+                                    <TextBlock Text="{DynamicResource LblInstallApk}" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding ApkPath}" IsReadOnly="True"/>
                                     <Button Grid.Column="2" Content=".apk" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="Apk"/>
-                                    <Button Grid.Column="3" Content="📲 تثبيت" Style="{StaticResource PrimaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding AdbInstallApkCommand}"/>
+                                    <Button Grid.Column="3" Content="{DynamicResource BtnInstall}" Style="{StaticResource PrimaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding AdbInstallApkCommand}"/>
                                 </Grid>
 
                                 <Grid Margin="0,0,0,6">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="ADB لاسلكي:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding WirelessAdbAddress}"/>
-                                    <Button Grid.Column="2" Content="تفعيل 5555" Style="{StaticResource SecondaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding AdbEnableTcpipCommand}"/>
-                                    <Button Grid.Column="3" Content="📡 اتصال" Style="{StaticResource PrimaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding AdbWirelessConnectCommand}"/>
+                                    <TextBlock Text="{DynamicResource LblWirelessAdb}" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding WirelessAdbAddress}"/>
+                                    <Button Grid.Column="2" Content="{DynamicResource BtnEnable5555}" Style="{StaticResource SecondaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding AdbEnableTcpipCommand}"/>
+                                    <Button Grid.Column="3" Content="{DynamicResource BtnConnect}" Style="{StaticResource PrimaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding AdbWirelessConnectCommand}"/>
                                 </Grid>
 
                                 <Grid>
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="أمر مخصص CLI:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding CustomCommandText}" ToolTip="مثال: shell pm list packages -3"/>
+                                    <TextBlock Text="{DynamicResource LblCustomCli}" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding CustomCommandText}"/>
                                     <CheckBox Grid.Column="2" Content="Fastboot" IsChecked="{Binding CustomCommandUseFastboot}"/>
-                                    <Button Grid.Column="3" Content="▶ تنفيذ" Style="{StaticResource PrimaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding RunCustomCommand}"/>
+                                    <Button Grid.Column="3" Content="{DynamicResource BtnRun}" Style="{StaticResource PrimaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding RunCustomCommand}"/>
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -202,97 +212,97 @@
 
                     <!-- ==================== 2. SAMSUNG ==================== -->
                     <StackPanel Visibility="{Binding ActiveModule, Converter={StaticResource ModVis}, ConverterParameter=Samsung}">
-                        <TextBlock Text="Samsung — MTP / Download Mode / محلل tar.md5" FontSize="19" FontWeight="Bold" Margin="0,0,0,12"/>
+                        <TextBlock Text="{DynamicResource SamPageTitle}" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
 
                         <Border Style="{StaticResource CardBorderStyle}">
                             <StackPanel>
-                                <TextBlock Text="عمليات MTP / المودم / CSC / التعريب" Style="{StaticResource SectionTitleStyle}"/>
+                                <TextBlock Text="{DynamicResource SamSecMtp}" Style="{StaticResource SectionTitleStyle}"/>
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                    <TextBlock Text="منفذ المودم (COM):" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{DynamicResource LblSamCom}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                     <TextBox Width="110" Text="{Binding SamsungComPort}"/>
                                 </StackPanel>
                                 <WrapPanel IsEnabled="{Binding IsNotBusy}">
-                                    <Button Content="فحص MTP / AT" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding SamsungMtpInfoCommand}"/>
-                                    <Button Content="قراءة CSC و Binary/Bit" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding SamsungCscBinaryCommand}"/>
-                                    <Button Content="دخول وضع Download" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding SamsungToDownloadCommand}"/>
-                                    <Button Content="فحص Download + PIT" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding SamsungReadPitCommand}"/>
-                                    <Button Content="🌍 تعريب سامسونج" Style="{StaticResource GoldBtnStyle}" Command="{Binding ArabizeCommand}"/>
-                                    <Button Content="🧼 تنظيف سامسونج" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding AdbDebloatCommand}" CommandParameter="samsung"/>
-                                    <Button Content="🧹 فورمات ADB" Style="{StaticResource DangerBtnStyle}" Command="{Binding FormatAdbCommand}"/>
+                                    <Button Content="{DynamicResource BtnSamMtpInfo}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding SamsungMtpInfoCommand}"/>
+                                    <Button Content="{DynamicResource BtnSamCsc}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding SamsungCscBinaryCommand}"/>
+                                    <Button Content="{DynamicResource BtnSamToDl}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding SamsungToDownloadCommand}"/>
+                                    <Button Content="{DynamicResource BtnSamPit}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding SamsungReadPitCommand}"/>
+                                    <Button Content="{DynamicResource BtnArabize}" Style="{StaticResource GoldBtnStyle}" Command="{Binding ArabizeCommand}"/>
+                                    <Button Content="{DynamicResource BtnSamDebloat}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding AdbDebloatCommand}" CommandParameter="samsung"/>
+                                    <Button Content="{DynamicResource BtnFormatAdb}" Style="{StaticResource DangerBtnStyle}" Command="{Binding FormatAdbCommand}"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource CardBorderStyle}">
                             <StackPanel>
-                                <TextBlock Text="تفليش رومات سامسونج (4 ملفات + فحص MD5 وجدول الأقسام)" Style="{StaticResource SectionTitleStyle}"/>
+                                <TextBlock Text="{DynamicResource SamSecFlash}" Style="{StaticResource SectionTitleStyle}"/>
                                 <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="65"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="BL:" VerticalAlignment="Center" FontWeight="Bold"/><TextBox Grid.Column="1" Text="{Binding SamsungBlPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="اختيار" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SamsungBL"/>
+                                    <TextBlock Text="BL:" VerticalAlignment="Center" FontWeight="Bold"/><TextBox Grid.Column="1" Text="{Binding SamsungBlPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="{DynamicResource BtnBrowse}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SamsungBL"/>
                                 </Grid>
                                 <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="65"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="AP:" VerticalAlignment="Center" FontWeight="Bold"/><TextBox Grid.Column="1" Text="{Binding SamsungApPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="اختيار" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SamsungAP"/>
-                                    <Button Grid.Column="3" Content="🛡️ فحص MD5" Style="{StaticResource SecondaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding VerifyChecksumCommand}" CommandParameter="SamsungAP"/>
+                                    <TextBlock Text="AP:" VerticalAlignment="Center" FontWeight="Bold"/><TextBox Grid.Column="1" Text="{Binding SamsungApPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="{DynamicResource BtnBrowse}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SamsungAP"/>
+                                    <Button Grid.Column="3" Content="{DynamicResource BtnVerifyMd5}" Style="{StaticResource SecondaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding VerifyChecksumCommand}" CommandParameter="SamsungAP"/>
                                 </Grid>
                                 <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="65"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="CP:" VerticalAlignment="Center" FontWeight="Bold"/><TextBox Grid.Column="1" Text="{Binding SamsungCpPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="اختيار" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SamsungCP"/>
+                                    <TextBlock Text="CP:" VerticalAlignment="Center" FontWeight="Bold"/><TextBox Grid.Column="1" Text="{Binding SamsungCpPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="{DynamicResource BtnBrowse}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SamsungCP"/>
                                 </Grid>
                                 <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="65"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="CSC:" VerticalAlignment="Center" FontWeight="Bold"/><TextBox Grid.Column="1" Text="{Binding SamsungCscPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="اختيار" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SamsungCSC"/>
+                                    <TextBlock Text="CSC:" VerticalAlignment="Center" FontWeight="Bold"/><TextBox Grid.Column="1" Text="{Binding SamsungCscPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="{DynamicResource BtnBrowse}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SamsungCSC"/>
                                 </Grid>
                                 <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="65"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="PIT:" VerticalAlignment="Center" FontWeight="Bold"/><TextBox Grid.Column="1" Text="{Binding SamsungPitPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="اختيار" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SamsungPIT"/>
+                                    <TextBlock Text="PIT:" VerticalAlignment="Center" FontWeight="Bold"/><TextBox Grid.Column="1" Text="{Binding SamsungPitPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="{DynamicResource BtnBrowse}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SamsungPIT"/>
                                 </Grid>
 
                                 <DataGrid ItemsSource="{Binding SamsungTarPartitions}" Height="130" Margin="0,8,0,8">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="القسم الداخلي" Binding="{Binding PartitionName}" Width="140" IsReadOnly="True"/>
-                                        <DataGridTextColumn Header="النوع" Binding="{Binding LunOrType}" Width="65" IsReadOnly="True"/>
-                                        <DataGridTextColumn Header="الحجم" Binding="{Binding SizeInfo}" Width="95" IsReadOnly="True"/>
-                                        <DataGridTextColumn Header="اسم الملف داخل TAR" Binding="{Binding FilePath}" Width="*" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColPartition}" Binding="{Binding PartitionName}" Width="140" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColType}" Binding="{Binding LunOrType}" Width="65" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColSize}" Binding="{Binding SizeInfo}" Width="95" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColFile}" Binding="{Binding FilePath}" Width="*" IsReadOnly="True"/>
                                     </DataGrid.Columns>
                                 </DataGrid>
 
                                 <WrapPanel Margin="0,0,0,8">
-                                    <CheckBox Content="إعادة تشغيل تلقائي" IsChecked="{Binding SamsungAutoReboot}"/>
-                                    <CheckBox Content="إعادة تقسيم الذاكرة (Re-Partition)" IsChecked="{Binding SamsungRepartition}"/>
+                                    <CheckBox Content="{DynamicResource ChkAutoReboot}" IsChecked="{Binding SamsungAutoReboot}"/>
+                                    <CheckBox Content="{DynamicResource ChkRepartition}" IsChecked="{Binding SamsungRepartition}"/>
                                 </WrapPanel>
-                                <Button Content="⚡ بدء تفليش جهاز Samsung" Style="{StaticResource GoldBtnStyle}" Height="38" IsEnabled="{Binding IsNotBusy}" Command="{Binding SamsungFlashCommand}"/>
+                                <Button Content="{DynamicResource BtnSamStartFlash}" Style="{StaticResource GoldBtnStyle}" Height="38" IsEnabled="{Binding IsNotBusy}" Command="{Binding SamsungFlashCommand}"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
 
                     <!-- ==================== 3. XIAOMI ==================== -->
                     <StackPanel Visibility="{Binding ActiveModule, Converter={StaticResource ModVis}, ConverterParameter=Xiaomi}">
-                        <TextBlock Text="Xiaomi — Fastboot ROM / ARB / Sideload / EDL" FontSize="19" FontWeight="Bold" Margin="0,0,0,12"/>
+                        <TextBlock Text="{DynamicResource XiaPageTitle}" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
 
                         <Border Style="{StaticResource CardBorderStyle}">
                             <StackPanel>
-                                <TextBlock Text="تفليش رومات شاومي الرسمية وفحص Anti-Rollback" Style="{StaticResource SectionTitleStyle}"/>
+                                <TextBlock Text="{DynamicResource XiaSecRom}" Style="{StaticResource SectionTitleStyle}"/>
                                 <Grid Margin="0,0,0,10">
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="ملف flash_all*.bat:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding XiaomiScriptPath}" IsReadOnly="True"/>
-                                    <Button Grid.Column="2" Content="اختيار السكربت" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="XiaomiScript"/>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="135"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource LblXiaScript}" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding XiaomiScriptPath}" IsReadOnly="True"/>
+                                    <Button Grid.Column="2" Content="{DynamicResource BtnBrowse}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="XiaomiScript"/>
                                 </Grid>
                                 <WrapPanel IsEnabled="{Binding IsNotBusy}">
-                                    <Button Content="⚡ تفليش روم شاومي كامل" Style="{StaticResource GoldBtnStyle}" Command="{Binding XiaomiFlashRomCommand}"/>
-                                    <Button Content="فحص الجهاز + ARB" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding XiaomiInfoCommand}"/>
-                                    <Button Content="🧹 فورمات Fastboot" Style="{StaticResource DangerBtnStyle}" Command="{Binding FormatFastbootCommand}"/>
-                                    <Button Content="🌍 تعريب شاومي" Style="{StaticResource GoldBtnStyle}" Command="{Binding ArabizeCommand}"/>
-                                    <Button Content="🧼 إزالة إعلانات MIUI/HyperOS" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding AdbDebloatCommand}" CommandParameter="xiaomi"/>
-                                    <Button Content="إدخال EDL 9008" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RebootCommand}" CommandParameter="fb:edl"/>
-                                    <Button Content="إعادة تشغيل" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RebootCommand}" CommandParameter="fb:normal"/>
+                                    <Button Content="{DynamicResource BtnXiaFlash}" Style="{StaticResource GoldBtnStyle}" Command="{Binding XiaomiFlashRomCommand}"/>
+                                    <Button Content="{DynamicResource BtnXiaInfo}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding XiaomiInfoCommand}"/>
+                                    <Button Content="{DynamicResource BtnFormatFb}" Style="{StaticResource DangerBtnStyle}" Command="{Binding FormatFastbootCommand}"/>
+                                    <Button Content="{DynamicResource BtnArabize}" Style="{StaticResource GoldBtnStyle}" Command="{Binding ArabizeCommand}"/>
+                                    <Button Content="{DynamicResource BtnXiaDebloat}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding AdbDebloatCommand}" CommandParameter="xiaomi"/>
+                                    <Button Content="{DynamicResource BtnEnterEdl}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RebootCommand}" CommandParameter="fb:edl"/>
+                                    <Button Content="{DynamicResource BtnRebootFbNormal}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding RebootCommand}" CommandParameter="fb:normal"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource CardBorderStyle}">
                             <StackPanel>
-                                <TextBlock Text="Mi Assistant / ADB Sideload" Style="{StaticResource SectionTitleStyle}"/>
+                                <TextBlock Text="{DynamicResource XiaSecSideload}" Style="{StaticResource SectionTitleStyle}"/>
                                 <Grid>
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="روم OTA (.zip):" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding SideloadZipPath}" IsReadOnly="True"/>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="135"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource LblOtaZip}" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding SideloadZipPath}" IsReadOnly="True"/>
                                     <Button Grid.Column="2" Content=".zip" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SideloadZip"/>
-                                    <Button Grid.Column="3" Content="📦 تفليش Sideload" Style="{StaticResource PrimaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding AdbSideloadCommand}"/>
+                                    <Button Grid.Column="3" Content="{DynamicResource BtnFlashSideload}" Style="{StaticResource PrimaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding AdbSideloadCommand}"/>
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -300,35 +310,35 @@
 
                     <!-- ==================== 4. HUAWEI / HONOR ==================== -->
                     <StackPanel Visibility="{Binding ActiveModule, Converter={StaticResource ModVis}, ConverterParameter=Huawei}">
-                        <TextBlock Text="Huawei / Honor — UPDATE.APP / Fastboot / Kirin COM 1.0" FontSize="19" FontWeight="Bold" Margin="0,0,0,12"/>
+                        <TextBlock Text="{DynamicResource HuaPageTitle}" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
 
                         <Border Style="{StaticResource CardBorderStyle}">
                             <StackPanel>
-                                <TextBlock Text="محلل ومستخرج UPDATE.APP المدمج" Style="{StaticResource SectionTitleStyle}"/>
+                                <TextBlock Text="{DynamicResource HuaSecApp}" Style="{StaticResource SectionTitleStyle}"/>
                                 <Grid Margin="0,0,0,10">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="ملف UPDATE.APP:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding HuaweiUpdateAppPath}" IsReadOnly="True"/>
-                                    <Button Grid.Column="2" Content="تحميل وتحليل" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="HuaweiUpdateApp"/>
+                                    <TextBlock Text="UPDATE.APP:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding HuaweiUpdateAppPath}" IsReadOnly="True"/>
+                                    <Button Grid.Column="2" Content="{DynamicResource BtnLoadParse}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="HuaweiUpdateApp"/>
                                 </Grid>
 
                                 <DataGrid ItemsSource="{Binding HuaweiPartitions}" Height="200" Margin="0,0,0,10">
                                     <DataGrid.Columns>
-                                        <DataGridCheckBoxColumn Header="تحديد" Binding="{Binding IsSelected}" Width="60"/>
-                                        <DataGridTextColumn Header="القسم" Binding="{Binding PartitionName}" Width="155" IsReadOnly="True"/>
-                                        <DataGridTextColumn Header="الحجم" Binding="{Binding SizeInfo}" Width="105" IsReadOnly="True"/>
-                                        <DataGridTextColumn Header="الإزاحة" Binding="{Binding StartAddress}" Width="115" IsReadOnly="True"/>
-                                        <DataGridTextColumn Header="الملف" Binding="{Binding FilePath}" Width="*" IsReadOnly="True"/>
+                                        <DataGridCheckBoxColumn Header="{DynamicResource ColSelect}" Binding="{Binding IsSelected}" Width="60"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColPartition}" Binding="{Binding PartitionName}" Width="155" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColSize}" Binding="{Binding SizeInfo}" Width="105" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColAddress}" Binding="{Binding StartAddress}" Width="115" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColFile}" Binding="{Binding FilePath}" Width="*" IsReadOnly="True"/>
                                     </DataGrid.Columns>
                                 </DataGrid>
 
                                 <WrapPanel IsEnabled="{Binding IsNotBusy}">
-                                    <Button Content="📦 استخراج الأقسام" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding HuaweiExtractOnlyCommand}"/>
-                                    <Button Content="⚡ استخراج وتفليش Fastboot" Style="{StaticResource GoldBtnStyle}" Command="{Binding HuaweiExtractAndFlashCommand}"/>
-                                    <Button Content="قراءة معلومات هواوي" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding HuaweiInfoCommand}"/>
-                                    <Button Content="دخول eRecovery" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding HuaweiERecoveryCommand}"/>
-                                    <Button Content="🔌 PotatoNV (Kirin COM 1.0)" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding HuaweiPotatoNvCommand}"/>
-                                    <Button Content="🧹 فورمات Fastboot" Style="{StaticResource DangerBtnStyle}" Command="{Binding FormatFastbootCommand}"/>
-                                    <Button Content="🌍 تعريب هواوي" Style="{StaticResource GoldBtnStyle}" Command="{Binding ArabizeCommand}"/>
+                                    <Button Content="{DynamicResource BtnExtractOnly}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding HuaweiExtractOnlyCommand}"/>
+                                    <Button Content="{DynamicResource BtnExtractFlash}" Style="{StaticResource GoldBtnStyle}" Command="{Binding HuaweiExtractAndFlashCommand}"/>
+                                    <Button Content="{DynamicResource BtnHuaInfo}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding HuaweiInfoCommand}"/>
+                                    <Button Content="{DynamicResource BtnERecovery}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding HuaweiERecoveryCommand}"/>
+                                    <Button Content="{DynamicResource BtnPotatoNv}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding HuaweiPotatoNvCommand}"/>
+                                    <Button Content="{DynamicResource BtnFormatFb}" Style="{StaticResource DangerBtnStyle}" Command="{Binding FormatFastbootCommand}"/>
+                                    <Button Content="{DynamicResource BtnArabize}" Style="{StaticResource GoldBtnStyle}" Command="{Binding ArabizeCommand}"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
@@ -336,49 +346,49 @@
 
                     <!-- ==================== 5. MEDIATEK (MTK) ==================== -->
                     <StackPanel Visibility="{Binding ActiveModule, Converter={StaticResource ModVis}, ConverterParameter=MediaTek}">
-                        <TextBlock Text="MediaTek (MTK) — BROM / Preloader / MTKClient" FontSize="19" FontWeight="Bold" Margin="0,0,0,12"/>
+                        <TextBlock Text="{DynamicResource MtkPageTitle}" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
 
                         <Border Style="{StaticResource CardBorderStyle}">
                             <StackPanel>
-                                <TextBlock Text="ملفات الفلاشة (Scatter / V6 Loader / Preloader)" Style="{StaticResource SectionTitleStyle}"/>
+                                <TextBlock Text="{DynamicResource MtkSecFiles}" Style="{StaticResource SectionTitleStyle}"/>
                                 <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="Scatter:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding MtkScatterPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="تحميل Scatter" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="MtkScatter"/>
+                                    <TextBlock Text="Scatter:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding MtkScatterPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="{DynamicResource BtnBrowse}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="MtkScatter"/>
                                 </Grid>
                                 <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="DA / V6 Loader:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding MtkLoaderPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="اختيار" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="MtkLoader"/>
+                                    <TextBlock Text="DA / V6 Loader:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding MtkLoaderPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="{DynamicResource BtnBrowse}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="MtkLoader"/>
                                 </Grid>
                                 <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="Preloader:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding MtkPreloaderPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="اختيار" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="MtkPreloader"/>
+                                    <TextBlock Text="Preloader:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding MtkPreloaderPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="{DynamicResource BtnBrowse}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="MtkPreloader"/>
                                 </Grid>
 
                                 <DataGrid ItemsSource="{Binding MtkPartitions}" Height="165" Margin="0,8,0,8">
                                     <DataGrid.Columns>
-                                        <DataGridCheckBoxColumn Header="تفليش" Binding="{Binding IsSelected}" Width="60"/>
-                                        <DataGridTextColumn Header="القسم" Binding="{Binding PartitionName}" Width="140" IsReadOnly="True"/>
-                                        <DataGridTextColumn Header="العنوان" Binding="{Binding StartAddress}" Width="110" IsReadOnly="True"/>
-                                        <DataGridTextColumn Header="الحجم" Binding="{Binding SizeInfo}" Width="100" IsReadOnly="True"/>
-                                        <DataGridTextColumn Header="الملف" Binding="{Binding FilePath}" Width="*" IsReadOnly="True"/>
+                                        <DataGridCheckBoxColumn Header="{DynamicResource ColFlash}" Binding="{Binding IsSelected}" Width="60"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColPartition}" Binding="{Binding PartitionName}" Width="140" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColAddress}" Binding="{Binding StartAddress}" Width="110" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColSize}" Binding="{Binding SizeInfo}" Width="100" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColFile}" Binding="{Binding FilePath}" Width="*" IsReadOnly="True"/>
                                     </DataGrid.Columns>
                                 </DataGrid>
 
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                    <TextBlock Text="سحب قسم محدد:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{DynamicResource LblSinglePart}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                     <TextBox Width="140" Text="{Binding MtkSinglePartName}"/>
-                                    <Button Content="💾 سحب القسم" Style="{StaticResource SecondaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding MtkReadSinglePartCommand}"/>
+                                    <Button Content="{DynamicResource BtnReadPart}" Style="{StaticResource SecondaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding MtkReadSinglePartCommand}"/>
                                 </StackPanel>
 
                                 <WrapPanel IsEnabled="{Binding IsNotBusy}">
-                                    <Button Content="⚡ تفليش المحدد" Style="{StaticResource GoldBtnStyle}" Command="{Binding MtkFlashCommand}"/>
-                                    <Button Content="قراءة GPT" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding MtkReadGptCommand}"/>
-                                    <Button Content="🧹 فورمات شامل" Style="{StaticResource DangerBtnStyle}" Command="{Binding MtkFormatCommand}"/>
-                                    <Button Content="🧹 فورمات آمن" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding MtkSafeFormatCommand}"/>
-                                    <Button Content="💾 نسخ NVRAM" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding MtkBackupNvramCommand}"/>
-                                    <Button Content="💾 نسخ Boot+Vbmeta" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding MtkBackupBootCommand}"/>
-                                    <Button Content="💾 سحب Preloader" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding MtkDumpPreloaderCommand}"/>
-                                    <Button Content="🔓 فتح البوتلودر" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding MtkUnlockBlCommand}"/>
-                                    <Button Content="🔒 قفل البوتلودر" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding MtkLockBlCommand}"/>
-                                    <Button Content="🔄 إعادة تشغيل" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding MtkResetCommand}"/>
-                                    <Button Content="🌍 تعريب ADB" Style="{StaticResource GoldBtnStyle}" Command="{Binding ArabizeCommand}"/>
+                                    <Button Content="{DynamicResource BtnFlashSelected}" Style="{StaticResource GoldBtnStyle}" Command="{Binding MtkFlashCommand}"/>
+                                    <Button Content="{DynamicResource BtnReadGpt}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding MtkReadGptCommand}"/>
+                                    <Button Content="{DynamicResource BtnFullFormat}" Style="{StaticResource DangerBtnStyle}" Command="{Binding MtkFormatCommand}"/>
+                                    <Button Content="{DynamicResource BtnSafeFormat}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding MtkSafeFormatCommand}"/>
+                                    <Button Content="{DynamicResource BtnBackupNvram}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding MtkBackupNvramCommand}"/>
+                                    <Button Content="{DynamicResource BtnBackupBoot}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding MtkBackupBootCommand}"/>
+                                    <Button Content="{DynamicResource BtnDumpPreloader}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding MtkDumpPreloaderCommand}"/>
+                                    <Button Content="{DynamicResource BtnUnlockBl}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding MtkUnlockBlCommand}"/>
+                                    <Button Content="{DynamicResource BtnLockBl}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding MtkLockBlCommand}"/>
+                                    <Button Content="{DynamicResource BtnRebootNormal}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding MtkResetCommand}"/>
+                                    <Button Content="{DynamicResource BtnArabize}" Style="{StaticResource GoldBtnStyle}" Command="{Binding ArabizeCommand}"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
@@ -386,47 +396,47 @@
 
                     <!-- ==================== 6. QUALCOMM (EDL 9008) ==================== -->
                     <StackPanel Visibility="{Binding ActiveModule, Converter={StaticResource ModVis}, ConverterParameter=Qualcomm}">
-                        <TextBlock Text="Qualcomm (EDL 9008) — Sahara &amp; Firehose" FontSize="19" FontWeight="Bold" Margin="0,0,0,12"/>
+                        <TextBlock Text="{DynamicResource QcmPageTitle}" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
 
                         <Border Style="{StaticResource CardBorderStyle}">
                             <StackPanel>
-                                <TextBlock Text="إعدادات Firehose Loader وملفات XML" Style="{StaticResource SectionTitleStyle}"/>
+                                <TextBlock Text="{DynamicResource QcmSecFiles}" Style="{StaticResource SectionTitleStyle}"/>
                                 <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <TextBlock Text="Firehose Loader:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding QcomLoaderPath}" IsReadOnly="True"/><Button Grid.Column="2" Content=".elf/.mbn" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="QcomLoader"/>
                                 </Grid>
                                 <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="RawProgram XML:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding QcomRawProgramPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="تحميل XML" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="QcomRawProgram"/>
+                                    <TextBlock Text="RawProgram XML:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding QcomRawProgramPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="{DynamicResource BtnBrowse}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="QcomRawProgram"/>
                                 </Grid>
                                 <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <TextBlock Text="Patch XML:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding QcomPatchXmlPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="patch0" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="QcomPatchXml"/>
                                 </Grid>
 
                                 <StackPanel Orientation="Horizontal" Margin="0,8,0,8">
-                                    <TextBlock Text="الذاكرة:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{DynamicResource LblMemory}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                     <ComboBox Width="95" ItemsSource="{Binding QcomMemoryTypes}" SelectedItem="{Binding QcomMemoryType}" Margin="0,0,18,0"/>
-                                    <TextBlock Text="سحب قسم:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{DynamicResource LblSinglePart}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                     <TextBox Width="130" Text="{Binding QcomSinglePartName}"/>
-                                    <Button Content="💾 سحب القسم" Style="{StaticResource SecondaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding QcomReadSinglePartCommand}"/>
+                                    <Button Content="{DynamicResource BtnReadPart}" Style="{StaticResource SecondaryBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding QcomReadSinglePartCommand}"/>
                                 </StackPanel>
 
                                 <DataGrid ItemsSource="{Binding QcomPartitions}" Height="165" Margin="0,0,0,10">
                                     <DataGrid.Columns>
-                                        <DataGridCheckBoxColumn Header="تحديد" Binding="{Binding IsSelected}" Width="60"/>
-                                        <DataGridTextColumn Header="القسم" Binding="{Binding PartitionName}" Width="140" IsReadOnly="True"/>
+                                        <DataGridCheckBoxColumn Header="{DynamicResource ColSelect}" Binding="{Binding IsSelected}" Width="60"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColPartition}" Binding="{Binding PartitionName}" Width="140" IsReadOnly="True"/>
                                         <DataGridTextColumn Header="LUN" Binding="{Binding LunOrType}" Width="75" IsReadOnly="True"/>
-                                        <DataGridTextColumn Header="الحجم" Binding="{Binding SizeInfo}" Width="125" IsReadOnly="True"/>
-                                        <DataGridTextColumn Header="الملف" Binding="{Binding FilePath}" Width="*" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColSize}" Binding="{Binding SizeInfo}" Width="125" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColFile}" Binding="{Binding FilePath}" Width="*" IsReadOnly="True"/>
                                     </DataGrid.Columns>
                                 </DataGrid>
 
                                 <WrapPanel IsEnabled="{Binding IsNotBusy}">
-                                    <Button Content="⚡ تفليش فلاشة XML" Style="{StaticResource GoldBtnStyle}" Command="{Binding QcomFlashXmlCommand}"/>
-                                    <Button Content="قراءة GPT" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding QcomReadGptCommand}"/>
-                                    <Button Content="🧹 فورمات EDL 9008" Style="{StaticResource DangerBtnStyle}" Command="{Binding QcomFormatCommand}"/>
-                                    <Button Content="💾 نسخ احتياطي EFS" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding QcomBackupEfsCommand}"/>
-                                    <Button Content="💾 سحب فلاشة RawProgram" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding QcomDumpRawProgramCommand}"/>
-                                    <Button Content="🔄 إعادة تشغيل" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding QcomResetCommand}"/>
-                                    <Button Content="🌍 تعريب ADB" Style="{StaticResource GoldBtnStyle}" Command="{Binding ArabizeCommand}"/>
+                                    <Button Content="{DynamicResource BtnQcmFlash}" Style="{StaticResource GoldBtnStyle}" Command="{Binding QcomFlashXmlCommand}"/>
+                                    <Button Content="{DynamicResource BtnReadGpt}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding QcomReadGptCommand}"/>
+                                    <Button Content="{DynamicResource BtnQcmFormat}" Style="{StaticResource DangerBtnStyle}" Command="{Binding QcomFormatCommand}"/>
+                                    <Button Content="{DynamicResource BtnBackupEfs}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding QcomBackupEfsCommand}"/>
+                                    <Button Content="{DynamicResource BtnDumpRaw}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding QcomDumpRawProgramCommand}"/>
+                                    <Button Content="{DynamicResource BtnRebootNormal}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding QcomResetCommand}"/>
+                                    <Button Content="{DynamicResource BtnArabize}" Style="{StaticResource GoldBtnStyle}" Command="{Binding ArabizeCommand}"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
@@ -434,39 +444,39 @@
 
                     <!-- ==================== 7. SPD / UNISOC ==================== -->
                     <StackPanel Visibility="{Binding ActiveModule, Converter={StaticResource ModVis}, ConverterParameter=SpdUnisoc}">
-                        <TextBlock Text="SPD / Unisoc (Spreadtrum) — محلل PAC و spd_dump" FontSize="19" FontWeight="Bold" Margin="0,0,0,12"/>
+                        <TextBlock Text="{DynamicResource SpdPageTitle}" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
 
                         <Border Style="{StaticResource CardBorderStyle}">
                             <StackPanel>
-                                <TextBlock Text="حزمة الفلاشة (.pac) وملفات الإقلاع FDL1 / FDL2" Style="{StaticResource SectionTitleStyle}"/>
+                                <TextBlock Text="{DynamicResource SpdSecFiles}" Style="{StaticResource SectionTitleStyle}"/>
                                 <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="95"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="ملف PAC:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding SpdPacPath}" IsReadOnly="True"/><Button Grid.Column="2" Content="تحميل .pac" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SpdPac"/>
+                                    <TextBlock Text="PAC:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding SpdPacPath}" IsReadOnly="True"/><Button Grid.Column="2" Content=".pac" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SpdPac"/>
                                 </Grid>
                                 <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="95"/><ColumnDefinition Width="*"/><ColumnDefinition Width="105"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="FDL1:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding SpdFdl1Path}" IsReadOnly="True"/><TextBox Grid.Column="2" Text="{Binding SpdFdl1Addr}" Margin="6,0"/><Button Grid.Column="3" Content="اختيار" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SpdFdl1"/>
+                                    <TextBlock Text="FDL1:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding SpdFdl1Path}" IsReadOnly="True"/><TextBox Grid.Column="2" Text="{Binding SpdFdl1Addr}" Margin="6,0"/><Button Grid.Column="3" Content="{DynamicResource BtnBrowse}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SpdFdl1"/>
                                 </Grid>
                                 <Grid Margin="0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="95"/><ColumnDefinition Width="*"/><ColumnDefinition Width="105"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <TextBlock Text="FDL2:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding SpdFdl2Path}" IsReadOnly="True"/><TextBox Grid.Column="2" Text="{Binding SpdFdl2Addr}" Margin="6,0"/><Button Grid.Column="3" Content="اختيار" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SpdFdl2"/>
+                                    <TextBlock Text="FDL2:" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding SpdFdl2Path}" IsReadOnly="True"/><TextBox Grid.Column="2" Text="{Binding SpdFdl2Addr}" Margin="6,0"/><Button Grid.Column="3" Content="{DynamicResource BtnBrowse}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding BrowseFileCommand}" CommandParameter="SpdFdl2"/>
                                 </Grid>
 
                                 <DataGrid ItemsSource="{Binding SpdPartitions}" Height="175" Margin="0,8,0,10">
                                     <DataGrid.Columns>
-                                        <DataGridCheckBoxColumn Header="تحديد" Binding="{Binding IsSelected}" Width="60"/>
-                                        <DataGridTextColumn Header="القسم" Binding="{Binding PartitionName}" Width="145" IsReadOnly="True"/>
-                                        <DataGridTextColumn Header="العنوان" Binding="{Binding StartAddress}" Width="110" IsReadOnly="True"/>
-                                        <DataGridTextColumn Header="الحجم" Binding="{Binding SizeInfo}" Width="100" IsReadOnly="True"/>
-                                        <DataGridTextColumn Header="الملف" Binding="{Binding FilePath}" Width="*" IsReadOnly="True"/>
+                                        <DataGridCheckBoxColumn Header="{DynamicResource ColSelect}" Binding="{Binding IsSelected}" Width="60"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColPartition}" Binding="{Binding PartitionName}" Width="145" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColAddress}" Binding="{Binding StartAddress}" Width="110" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColSize}" Binding="{Binding SizeInfo}" Width="100" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColFile}" Binding="{Binding FilePath}" Width="*" IsReadOnly="True"/>
                                     </DataGrid.Columns>
                                 </DataGrid>
 
                                 <WrapPanel IsEnabled="{Binding IsNotBusy}">
-                                    <Button Content="⚡ فك وتفليش PAC" Style="{StaticResource GoldBtnStyle}" Command="{Binding SpdFlashPacCommand}"/>
-                                    <Button Content="📦 فك PAC فقط" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding SpdUnpackPacCommand}"/>
-                                    <Button Content="قراءة الأقسام" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding SpdReadInfoCommand}"/>
-                                    <Button Content="💾 نسخ احتياطي NV" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding SpdBackupNvCommand}"/>
-                                    <Button Content="🧹 فورمات SPD" Style="{StaticResource DangerBtnStyle}" Command="{Binding SpdFormatCommand}"/>
-                                    <Button Content="🔄 إعادة تشغيل" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding SpdResetCommand}"/>
-                                    <Button Content="🌍 تعريب ADB" Style="{StaticResource GoldBtnStyle}" Command="{Binding ArabizeCommand}"/>
+                                    <Button Content="{DynamicResource BtnSpdFlashPac}" Style="{StaticResource GoldBtnStyle}" Command="{Binding SpdFlashPacCommand}"/>
+                                    <Button Content="{DynamicResource BtnSpdUnpackPac}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding SpdUnpackPacCommand}"/>
+                                    <Button Content="{DynamicResource BtnSpdReadParts}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding SpdReadInfoCommand}"/>
+                                    <Button Content="{DynamicResource BtnSpdBackupNv}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding SpdBackupNvCommand}"/>
+                                    <Button Content="{DynamicResource BtnSpdFormat}" Style="{StaticResource DangerBtnStyle}" Command="{Binding SpdFormatCommand}"/>
+                                    <Button Content="{DynamicResource BtnRebootNormal}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding SpdResetCommand}"/>
+                                    <Button Content="{DynamicResource BtnArabize}" Style="{StaticResource GoldBtnStyle}" Command="{Binding ArabizeCommand}"/>
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
@@ -474,11 +484,11 @@
 
                     <!-- ==================== 8. OPEN-SOURCE ENGINES & USB DRIVERS ==================== -->
                     <StackPanel Visibility="{Binding ActiveModule, Converter={StaticResource ModVis}, ConverterParameter=ToolsManager}">
-                        <TextBlock Text="مدير المحركات مفتوحة المصدر وتعريفات USB" FontSize="19" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <TextBlock Text="{DynamicResource ToolsPageTitle}" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
 
                         <WrapPanel Margin="0,0,0,12" IsEnabled="{Binding IsNotBusy}">
-                            <Button Content="⬇️ تثبيت Android Platform-Tools تلقائياً" Style="{StaticResource GoldBtnStyle}" Command="{Binding DownloadPlatformToolsCommand}"/>
-                            <Button Content="🔄 إعادة فحص المحركات" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding RefreshEnginesCommand}"/>
+                            <Button Content="{DynamicResource BtnInstallPt}" Style="{StaticResource GoldBtnStyle}" Command="{Binding DownloadPlatformToolsCommand}"/>
+                            <Button Content="{DynamicResource BtnRefreshEngines}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding RefreshEnginesCommand}"/>
                         </WrapPanel>
 
                         <ItemsControl ItemsSource="{Binding Engines}">
@@ -496,13 +506,13 @@
                                                     </Border>
                                                 </StackPanel>
                                                 <TextBlock Text="{Binding DescriptionAr}" Foreground="{StaticResource TextMutedBrush}" FontSize="12" Margin="0,4,0,2" TextWrapping="Wrap"/>
-                                                <TextBlock Text="{Binding License, StringFormat='الترخيص: {0}'}" Foreground="{StaticResource CyanAccentBrush}" FontSize="11"/>
+                                                <TextBlock Text="{Binding License}" Foreground="{StaticResource CyanAccentBrush}" FontSize="11"/>
                                             </StackPanel>
                                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                                <Button Content="⬇️ تثبيت تلقائي" Style="{StaticResource PrimaryBtnStyle}"
+                                                <Button Content="{DynamicResource BtnAutoInstall}" Style="{StaticResource PrimaryBtnStyle}"
                                                         Command="{Binding DataContext.InstallEngineCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                                         CommandParameter="{Binding}"/>
-                                                <Button Content="🔗 المصدر" Style="{StaticResource SecondaryBtnStyle}"
+                                                <Button Content="{DynamicResource BtnSource}" Style="{StaticResource SecondaryBtnStyle}"
                                                         Command="{Binding DataContext.OpenEngineUrlCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                                         CommandParameter="{Binding RepoUrl}"/>
                                             </StackPanel>
@@ -512,7 +522,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <TextBlock Text="تعريفات USB الرسمية المطلوبة للورشة" FontSize="16" FontWeight="Bold" Foreground="{StaticResource CyanAccentBrush}" Margin="0,12,0,8"/>
+                        <TextBlock Text="{DynamicResource DriversHeader}" FontSize="15.5" FontWeight="Bold" Foreground="{StaticResource CyanAccentBrush}" Margin="0,12,0,8"/>
                         <ItemsControl ItemsSource="{Binding Drivers}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -524,7 +534,7 @@
                                                 <TextBlock Text="{Binding Notes}" Foreground="{StaticResource TextMutedBrush}" FontSize="12"/>
                                                 <TextBlock Text="{Binding TargetChipsets}" Foreground="#7854FF" FontSize="11"/>
                                             </StackPanel>
-                                            <Button Grid.Column="1" Content="⬇️ تحميل التعريف" Style="{StaticResource SecondaryBtnStyle}"
+                                            <Button Grid.Column="1" Content="{DynamicResource BtnDownloadDriver}" Style="{StaticResource SecondaryBtnStyle}"
                                                     Command="{Binding DataContext.OpenEngineUrlCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                                     CommandParameter="{Binding OfficialUrl}"/>
                                         </Grid>
@@ -536,20 +546,20 @@
 
                     <!-- ==================== 9. WORKSHOP SERVICE HISTORY ==================== -->
                     <StackPanel Visibility="{Binding ActiveModule, Converter={StaticResource ModVis}, ConverterParameter=WorkshopHistory}">
-                        <TextBlock Text="سجل عمليات الورشة — مركز الأيوبي للاتصالات" FontSize="19" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <TextBlock Text="{DynamicResource HistPageTitle}" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
                         <WrapPanel Margin="0,0,0,10">
-                            <Button Content="📊 تصدير السجل إلى Excel (CSV)" Style="{StaticResource GoldBtnStyle}" Command="{Binding ExportHistoryCsvCommand}"/>
-                            <Button Content="🗑️ مسح السجل" Style="{StaticResource DangerBtnStyle}" Command="{Binding ClearHistoryCommand}"/>
+                            <Button Content="{DynamicResource BtnExportCsv}" Style="{StaticResource GoldBtnStyle}" Command="{Binding ExportHistoryCsvCommand}"/>
+                            <Button Content="{DynamicResource BtnClearHistory}" Style="{StaticResource DangerBtnStyle}" Command="{Binding ClearHistoryCommand}"/>
                         </WrapPanel>
 
-                        <DataGrid ItemsSource="{Binding WorkshopHistory}" Height="540">
+                        <DataGrid ItemsSource="{Binding WorkshopHistory}" MinHeight="420">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="التاريخ والوقت" Binding="{Binding FormattedDate}" Width="145" IsReadOnly="True"/>
-                                <DataGridTextColumn Header="القسم" Binding="{Binding Module}" Width="95" IsReadOnly="True"/>
-                                <DataGridTextColumn Header="العملية" Binding="{Binding Operation}" Width="190" IsReadOnly="True"/>
-                                <DataGridTextColumn Header="الجهاز / المنفذ" Binding="{Binding Device}" Width="*" IsReadOnly="True"/>
-                                <DataGridTextColumn Header="الحالة" Binding="{Binding Status}" Width="85" IsReadOnly="True"/>
-                                <DataGridTextColumn Header="المدة" Binding="{Binding Duration}" Width="65" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="{DynamicResource ColDate}" Binding="{Binding FormattedDate}" Width="145" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="{DynamicResource ColModule}" Binding="{Binding Module}" Width="95" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="{DynamicResource ColOperation}" Binding="{Binding Operation}" Width="180" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="{DynamicResource ColDevice}" Binding="{Binding Device}" Width="*" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="{DynamicResource ColStatus}" Binding="{Binding Status}" Width="85" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="{DynamicResource ColDuration}" Binding="{Binding Duration}" Width="65" IsReadOnly="True"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </StackPanel>
@@ -557,8 +567,11 @@
                 </Grid>
             </ScrollViewer>
 
+            <!-- DRAGGABLE SPLITTER -->
+            <GridSplitter Grid.Column="2" Width="4" HorizontalAlignment="Stretch" Background="{StaticResource BorderSubtleBrush}" Cursor="SizeWE"/>
+
             <!-- ==================== LIVE OPERATION CONSOLE ==================== -->
-            <Border Grid.Column="2" Background="{StaticResource BgSurfaceBrush}"
+            <Border Grid.Column="3" Background="{StaticResource BgSurfaceBrush}"
                     BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1,0,0,0" Padding="12">
                 <DockPanel>
                     <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
