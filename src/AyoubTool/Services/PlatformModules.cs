@@ -858,7 +858,7 @@ public class PlatformModulesService
         progress(30);
         await _runner.RunAsync(adb, $"shell screencap -p {remote}", log, null, null, ct);
         progress(70);
-        var res = await _runner.RunAsync(adb, $"pull {remote} "{local}"", log, null, null, ct);
+        var res = await _runner.RunAsync(adb, $"pull {remote} \"{local}\"", log, null, null, ct);
         await _runner.RunAsync(adb, $"shell rm -f {remote}", (_, _) => { }, null, null, ct);
         progress(100);
         log(res.Success ? LogLevel.Success : LogLevel.Error, res.Success ? $"تم حفظ لقطة الشاشة في: {local}" : "فشل التقاط الشاشة.");
@@ -931,7 +931,7 @@ public class PlatformModulesService
             return;
         }
         progress(35);
-        var res = await _runner.RunAsync(fb, $"boot "{imagePath}"", log, progress, null, ct);
+        var res = await _runner.RunAsync(fb, $"boot \"{imagePath}\"", log, progress, null, ct);
         progress(100);
         log(res.Success ? LogLevel.Success : LogLevel.Error, res.Success ? "تم الإقلاع المؤقت بالصورة المحددة بنجاح." : "فشل الإقلاع المؤقت.");
     }
@@ -1013,13 +1013,16 @@ public class PlatformModulesService
             return;
         }
         string extra = BuildMtkLoaderArgs(loaderPath, preloaderPath);
+        string bootOut = Path.Combine(filePath, "boot.img");
+        string vbmetaOut = Path.Combine(filePath, "vbmeta.img");
+        string preloaderOut = Path.Combine(filePath, "preloader.bin");
         string cmd = action switch
         {
-            "read" => $"r {partitionName.Trim()} "{filePath}" {extra}",
+            "read" => $"r {partitionName.Trim()} \"{filePath}\" {extra}",
             "erase" => $"e {partitionName.Trim()} {extra}",
-            "backup_boot" => $"r boot,vbmeta "{Path.Combine(filePath, "boot.img")},{Path.Combine(filePath, "vbmeta.img")}" {extra}",
-            "dump_preloader" => $"r preloader "{Path.Combine(filePath, "preloader.bin")}" {extra}",
-            _ => $"r {partitionName.Trim()} "{filePath}" {extra}"
+            "backup_boot" => $"r boot,vbmeta \"{bootOut},{vbmetaOut}\" {extra}",
+            "dump_preloader" => $"r preloader \"{preloaderOut}\" {extra}",
+            _ => $"r {partitionName.Trim()} \"{filePath}\" {extra}"
         };
         var res = await _runner.RunAsync(mtk, cmd.Trim(), log, progress, null, ct);
         progress(100);
@@ -1033,13 +1036,14 @@ public class PlatformModulesService
         if (edl == null) return;
         string common = BuildEdlCommonArgs(loaderPath, memoryType);
         bool isEdlNg = Path.GetFileName(edl).Contains("edl-ng", StringComparison.OrdinalIgnoreCase);
+        string fullDump = Path.Combine(filePath, "full_dump.bin");
 
         string cmd = action switch
         {
-            "read" => isEdlNg ? $"{common} read-part {partitionName} "{filePath}"" : $"r {partitionName} "{filePath}" {common}",
-            "write" => isEdlNg ? $"{common} write-part {partitionName} "{filePath}"" : $"w {partitionName} "{filePath}" {common}",
+            "read" => isEdlNg ? $"{common} read-part {partitionName} \"{filePath}\"" : $"r {partitionName} \"{filePath}\" {common}",
+            "write" => isEdlNg ? $"{common} write-part {partitionName} \"{filePath}\"" : $"w {partitionName} \"{filePath}\" {common}",
             "erase" => isEdlNg ? $"{common} erase-part {partitionName}" : $"e {partitionName} {common}",
-            "dump_rawprogram" => isEdlNg ? $"{common} dump-rawprogram "{filePath}"" : $"rf "{Path.Combine(filePath, "full_dump.bin")}" {common}",
+            "dump_rawprogram" => isEdlNg ? $"{common} dump-rawprogram \"{filePath}\"" : $"rf \"{fullDump}\" {common}",
             _ => $"printgpt {common}"
         };
 
@@ -1052,8 +1056,10 @@ public class PlatformModulesService
     public async Task SpdBackupNvAsync(string fdl1Path, string fdl1Addr, string fdl2Path, string fdl2Addr, string outDir, Action<LogLevel, string> log, Action<int> progress, CancellationToken ct)
     {
         Directory.CreateDirectory(outDir);
-        string cmd = $"r l_fixnv1 "{Path.Combine(outDir, "l_fixnv1.bin")}" r l_fixnv2 "{Path.Combine(outDir, "l_fixnv2.bin")}" r prodnv "{Path.Combine(outDir, "prodnv.bin")}"";
+        string nv1 = Path.Combine(outDir, "l_fixnv1.bin");
+        string nv2 = Path.Combine(outDir, "l_fixnv2.bin");
+        string prod = Path.Combine(outDir, "prodnv.bin");
+        string cmd = $"r l_fixnv1 \"{nv1}\" r l_fixnv2 \"{nv2}\" r prodnv \"{prod}\"";
         await SpdExecuteOperationAsync(fdl1Path, fdl1Addr, fdl2Path, fdl2Addr, cmd, log, progress, ct);
     }
-
 }
