@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:conv="clr-namespace:AyoubTool.Converters"
-        Title="Ayoub Tool v2.1 — ayoub-alkhatib.netlify.app"
+        Title="Ayoub Tool v2.5 — ayoub-alkhatib.netlify.app"
         Icon="Assets/app_icon.ico"
         Width="1180" Height="680" MinWidth="900" MinHeight="560"
         WindowStartupLocation="CenterScreen"
@@ -42,7 +42,7 @@
                             <TextBlock Text="Ayoub Tool" FontSize="19" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                             <Border Background="#111827" BorderBrush="{StaticResource CyanAccentBrush}" BorderThickness="1"
                                     CornerRadius="6" Padding="7,2" Margin="8,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="v2.1 Pro" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CyanAccentBrush}"/>
+                                <TextBlock Text="v2.5 Pro" FontSize="11" FontWeight="Bold" Foreground="{StaticResource CyanAccentBrush}"/>
                             </Border>
                         </StackPanel>
                         <TextBlock Text="{DynamicResource AppSubtitle}" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
@@ -99,6 +99,10 @@
                             <Button Content="{DynamicResource NavQcom}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="Qualcomm"/>
                             <Button Content="{DynamicResource NavSpd}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="SpdUnisoc"/>
                             <Separator Margin="6,10" Background="{StaticResource BorderSubtleBrush}"/>
+                            <Button Content="{DynamicResource NavPresets}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="DevicePresets"/>
+                            <Button Content="{DynamicResource NavPkgs}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="PackageManager"/>
+                            <Button Content="{DynamicResource NavDiag}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="Diagnostics"/>
+                            <Separator Margin="6,8" Background="{StaticResource BorderSubtleBrush}"/>
                             <Button Content="{DynamicResource NavTools}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="ToolsManager"/>
                             <Button Content="{DynamicResource NavHistory}" Style="{StaticResource NavButtonStyle}" Command="{Binding SelectModuleCommand}" CommandParameter="WorkshopHistory"/>
                         </StackPanel>
@@ -109,7 +113,7 @@
                         <StackPanel>
                             <TextBlock Text="AK — Ayoub Al-Khatib" FontSize="12" FontWeight="Bold" Foreground="{StaticResource CyanAccentBrush}"/>
                             <TextBlock Text="ayoub-alkhatib.netlify.app" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}"/>
-                            <TextBlock Text="Official Windows Suite v2.1" FontSize="10" Foreground="#7854FF" Margin="0,3,0,0"/>
+                            <TextBlock Text="Official Windows Suite v2.5" FontSize="10" Foreground="#7854FF" Margin="0,3,0,0"/>
                         </StackPanel>
                     </Border>
                 </DockPanel>
@@ -562,6 +566,84 @@
                                 <DataGridTextColumn Header="{DynamicResource ColDuration}" Binding="{Binding Duration}" Width="65" IsReadOnly="True"/>
                             </DataGrid.Columns>
                         </DataGrid>
+                    </StackPanel>
+
+
+                    <!-- ==================== 10. DEVICE & LOADER PRESETS DB ==================== -->
+                    <StackPanel Visibility="{Binding ActiveModule, Converter={StaticResource ModVis}, ConverterParameter=DevicePresets}">
+                        <TextBlock Text="{DynamicResource PresetsPageTitle}" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <Border Style="{StaticResource CardBorderStyle}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{DynamicResource LblSearchModel}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBox Grid.Column="1" Text="{Binding PresetSearchQuery, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <Button Grid.Column="2" Content="{DynamicResource BtnApplyPreset}" Style="{StaticResource GoldBtnStyle}" Command="{Binding ApplyPresetCommand}"/>
+                                    <Button Grid.Column="3" Content="{DynamicResource BtnOpenLoadersDir}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding OpenLoadersFolderCommand}"/>
+                                </Grid>
+                                <DataGrid ItemsSource="{Binding FilteredPresets}" SelectedItem="{Binding SelectedPreset}" MinHeight="420">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="{DynamicResource ColBrand}" Binding="{Binding Brand}" Width="90" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColModel}" Binding="{Binding Model}" Width="210" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColChipset}" Binding="{Binding Chipset}" Width="180" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColConnectMode}" Binding="{Binding ConnectionMethod}" Width="*" IsReadOnly="True"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- ==================== 11. ADB INTERACTIVE PACKAGE MANAGER ==================== -->
+                    <StackPanel Visibility="{Binding ActiveModule, Converter={StaticResource ModVis}, ConverterParameter=PackageManager}">
+                        <TextBlock Text="{DynamicResource PkgPageTitle}" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <Border Style="{StaticResource CardBorderStyle}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="105"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <ComboBox Grid.Column="0" ItemsSource="{Binding PackageFilterModes}" SelectedItem="{Binding PackageFilterMode}" Margin="0,0,6,0"/>
+                                    <Button Grid.Column="1" Content="{DynamicResource BtnScanPkgs}" Style="{StaticResource GoldBtnStyle}" IsEnabled="{Binding IsNotBusy}" Command="{Binding ScanPackagesCommand}"/>
+                                    <TextBlock Grid.Column="2" Text="{DynamicResource LblSearchPkg}" VerticalAlignment="Center" Margin="10,0,6,0"/>
+                                    <TextBox Grid.Column="3" Text="{Binding PackageSearchQuery, UpdateSourceTrigger=PropertyChanged}"/>
+                                </Grid>
+
+                                <WrapPanel Margin="0,0,0,10" IsEnabled="{Binding IsNotBusy}">
+                                    <Button Content="{DynamicResource BtnPkgDisable}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding PackageActionCommand}" CommandParameter="disable"/>
+                                    <Button Content="{DynamicResource BtnPkgEnable}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding PackageActionCommand}" CommandParameter="enable"/>
+                                    <Button Content="{DynamicResource BtnPkgPull}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding PackageActionCommand}" CommandParameter="pull"/>
+                                    <Button Content="{DynamicResource BtnPkgStop}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding PackageActionCommand}" CommandParameter="forcestop"/>
+                                    <Button Content="{DynamicResource BtnPkgClear}" Style="{StaticResource SecondaryBtnStyle}" Command="{Binding PackageActionCommand}" CommandParameter="clear"/>
+                                    <Button Content="{DynamicResource BtnPkgUninstall}" Style="{StaticResource DangerBtnStyle}" Command="{Binding PackageActionCommand}" CommandParameter="uninstall"/>
+                                </WrapPanel>
+
+                                <DataGrid ItemsSource="{Binding FilteredPackages}" SelectedItem="{Binding SelectedPackage}" MinHeight="380">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="{DynamicResource ColType}" Binding="{Binding Category}" Width="75" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColPkgName}" Binding="{Binding PackageName}" Width="240" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColApkPath}" Binding="{Binding ApkPath}" Width="*" IsReadOnly="True"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- ==================== 12. ONE-CLICK DIAGNOSTICS & CUSTOMER REPORT ==================== -->
+                    <StackPanel Visibility="{Binding ActiveModule, Converter={StaticResource ModVis}, ConverterParameter=Diagnostics}">
+                        <TextBlock Text="{DynamicResource DiagPageTitle}" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <Border Style="{StaticResource CardBorderStyle}">
+                            <StackPanel>
+                                <WrapPanel Margin="0,0,0,10" IsEnabled="{Binding IsNotBusy}">
+                                    <Button Content="{DynamicResource BtnRunDiag}" Style="{StaticResource GoldBtnStyle}" Command="{Binding RunDiagnosticsCommand}"/>
+                                    <Button Content="{DynamicResource BtnExportDiagHtml}" Style="{StaticResource PrimaryBtnStyle}" Command="{Binding ExportDiagnosticsHtmlCommand}"/>
+                                </WrapPanel>
+                                <DataGrid ItemsSource="{Binding DiagnosticResults}" MinHeight="420">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="{DynamicResource ColCategory}" Binding="{Binding Category}" Width="105" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColIndicator}" Binding="{Binding Label}" Width="210" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="{DynamicResource ColValue}" Binding="{Binding Value}" Width="*" IsReadOnly="True"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
 
                 </Grid>

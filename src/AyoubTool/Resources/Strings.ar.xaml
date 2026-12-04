@@ -21,7 +21,7 @@
     <sys:String x:Key="BtnSaveLog">حفظ</sys:String>
     <sys:String x:Key="BtnClearLog">مسح</sys:String>
     <sys:String x:Key="BtnStopOp">إيقاف العملية الحالية</sys:String>
-    <sys:String x:Key="FooterBrand">Ayoub Tool v2.1 Official | أيوب الخطيب — مركز الأيوبي للاتصالات</sys:String>
+    <sys:String x:Key="FooterBrand">Ayoub Tool v2.5 Official | أيوب الخطيب — مركز الأيوبي للاتصالات</sys:String>
 
     <!-- Common Controls -->
     <sys:String x:Key="BtnBrowse">اختيار</sys:String>
@@ -155,4 +155,33 @@
     <sys:String x:Key="ColDevice">الجهاز / المنفذ</sys:String>
     <sys:String x:Key="ColStatus">الحالة</sys:String>
     <sys:String x:Key="ColDuration">المدة</sys:String>
+    <!-- v2.5 New Modules -->
+    <sys:String x:Key="NavPresets">[DB]  قاعدة الموديلات واللودرات</sys:String>
+    <sys:String x:Key="NavPkgs">[APK]  مدير تطبيقات ADB</sys:String>
+    <sys:String x:Key="NavDiag">[CHK]  فحص الأعطال وتقرير الزبون</sys:String>
+    <sys:String x:Key="PresetsPageTitle">قاعدة بيانات الموديلات واللودرات (Device &amp; Loader Selector)</sys:String>
+    <sys:String x:Key="LblSearchModel">بحث بالموديل أو المعالج:</sys:String>
+    <sys:String x:Key="BtnApplyPreset">تطبيق الإعدادات والانتقال للقسم</sys:String>
+    <sys:String x:Key="BtnOpenLoadersDir">فتح مجلد اللودرات المحلي</sys:String>
+    <sys:String x:Key="ColBrand">الماركة</sys:String>
+    <sys:String x:Key="ColModel">الموديل</sys:String>
+    <sys:String x:Key="ColChipset">المعالج</sys:String>
+    <sys:String x:Key="ColConnectMode">طريقة التوصيل</sys:String>
+    <sys:String x:Key="PkgPageTitle">مدير تطبيقات ADB التفاعلي (Package Manager)</sys:String>
+    <sys:String x:Key="BtnScanPkgs">قراءة تطبيقات الجهاز</sys:String>
+    <sys:String x:Key="LblSearchPkg">بحث بالحزمة:</sys:String>
+    <sys:String x:Key="BtnPkgDisable">تعطيل</sys:String>
+    <sys:String x:Key="BtnPkgEnable">تفعيل</sys:String>
+    <sys:String x:Key="BtnPkgUninstall">حذف آمن</sys:String>
+    <sys:String x:Key="BtnPkgPull">سحب APK</sys:String>
+    <sys:String x:Key="BtnPkgStop">إيقاف إجباري</sys:String>
+    <sys:String x:Key="BtnPkgClear">مسح البيانات</sys:String>
+    <sys:String x:Key="ColPkgName">اسم الحزمة (Package)</sys:String>
+    <sys:String x:Key="ColApkPath">مسار APK</sys:String>
+    <sys:String x:Key="DiagPageTitle">فحص الأعطال السريع وتقرير الزبون (One-Click Diagnostics)</sys:String>
+    <sys:String x:Key="BtnRunDiag">بدء الفحص الشامل للجهاز (ADB)</sys:String>
+    <sys:String x:Key="BtnExportDiagHtml">تصدير وفتح تقرير الزبون (HTML / طباعة PDF)</sys:String>
+    <sys:String x:Key="ColCategory">الفئة</sys:String>
+    <sys:String x:Key="ColIndicator">المؤشر</sys:String>
+    <sys:String x:Key="ColValue">القيمة</sys:String>
 </ResourceDictionary>

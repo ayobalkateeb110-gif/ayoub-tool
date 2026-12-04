@@ -21,7 +21,7 @@
     <sys:String x:Key="BtnSaveLog">Save</sys:String>
     <sys:String x:Key="BtnClearLog">Clear</sys:String>
     <sys:String x:Key="BtnStopOp">Abort Active Operation</sys:String>
-    <sys:String x:Key="FooterBrand">Ayoub Tool v2.1 Official | Ayoub Al-Khatib — Al-Ayoubi Center</sys:String>
+    <sys:String x:Key="FooterBrand">Ayoub Tool v2.5 Official | Ayoub Al-Khatib — Al-Ayoubi Center</sys:String>
 
     <!-- Common Controls -->
     <sys:String x:Key="BtnBrowse">Browse</sys:String>
@@ -155,4 +155,33 @@
     <sys:String x:Key="ColDevice">Device / Port</sys:String>
     <sys:String x:Key="ColStatus">Status</sys:String>
     <sys:String x:Key="ColDuration">Duration</sys:String>
+    <!-- v2.5 New Modules -->
+    <sys:String x:Key="NavPresets">[DB]  Models &amp; Loaders DB</sys:String>
+    <sys:String x:Key="NavPkgs">[APK]  ADB Package Manager</sys:String>
+    <sys:String x:Key="NavDiag">[CHK]  Diagnostics &amp; Report</sys:String>
+    <sys:String x:Key="PresetsPageTitle">Device Models &amp; Loaders Database</sys:String>
+    <sys:String x:Key="LblSearchModel">Search Model / Chipset:</sys:String>
+    <sys:String x:Key="BtnApplyPreset">Apply Preset &amp; Open Module</sys:String>
+    <sys:String x:Key="BtnOpenLoadersDir">Open Local Loaders Folder</sys:String>
+    <sys:String x:Key="ColBrand">Brand</sys:String>
+    <sys:String x:Key="ColModel">Model</sys:String>
+    <sys:String x:Key="ColChipset">Chipset</sys:String>
+    <sys:String x:Key="ColConnectMode">Connection Method</sys:String>
+    <sys:String x:Key="PkgPageTitle">Interactive ADB Package Manager</sys:String>
+    <sys:String x:Key="BtnScanPkgs">Scan Installed Apps</sys:String>
+    <sys:String x:Key="LblSearchPkg">Search Package:</sys:String>
+    <sys:String x:Key="BtnPkgDisable">Disable</sys:String>
+    <sys:String x:Key="BtnPkgEnable">Enable</sys:String>
+    <sys:String x:Key="BtnPkgUninstall">Safe Uninstall</sys:String>
+    <sys:String x:Key="BtnPkgPull">Pull APK</sys:String>
+    <sys:String x:Key="BtnPkgStop">Force Stop</sys:String>
+    <sys:String x:Key="BtnPkgClear">Clear Data</sys:String>
+    <sys:String x:Key="ColPkgName">Package Name</sys:String>
+    <sys:String x:Key="ColApkPath">APK Path</sys:String>
+    <sys:String x:Key="DiagPageTitle">One-Click Diagnostics &amp; Customer Report</sys:String>
+    <sys:String x:Key="BtnRunDiag">Run Full Device Diagnostics (ADB)</sys:String>
+    <sys:String x:Key="BtnExportDiagHtml">Export &amp; Open Customer Report (HTML / Print PDF)</sys:String>
+    <sys:String x:Key="ColCategory">Category</sys:String>
+    <sys:String x:Key="ColIndicator">Indicator</sys:String>
+    <sys:String x:Key="ColValue">Value</sys:String>
 </ResourceDictionary>

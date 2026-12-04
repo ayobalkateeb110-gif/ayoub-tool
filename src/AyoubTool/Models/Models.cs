@@ -13,6 +13,9 @@ public enum OperationModule
     MediaTek,
     Qualcomm,
     SpdUnisoc,
+    DevicePresets,
+    PackageManager,
+    Diagnostics,
     ToolsManager,
     WorkshopHistory
 }
@@ -80,7 +83,7 @@ public class EngineToolInfo : INotifyPropertyChanged
 {
     private bool _isInstalled;
     private string _resolvedPath = string.Empty;
-    private string _statusText = "غير مثبت / Not Installed";
+    private string _statusText = "غير مثبت / Missing";
 
     public string ToolId { get; init; } = string.Empty;
     public string DisplayName { get; init; } = string.Empty;
@@ -88,7 +91,7 @@ public class EngineToolInfo : INotifyPropertyChanged
     public string ExecutableName { get; init; } = string.Empty;
     public string License { get; init; } = string.Empty;
     public string RepoUrl { get; init; } = string.Empty;
-    public string GitHubRepoSlug { get; init; } = string.Empty; // e.g. "strongtz/edl-ng"
+    public string GitHubRepoSlug { get; init; } = string.Empty;
     public string AssetMatchKeyword { get; init; } = "win";
     public string DirectDownloadUrl { get; init; } = string.Empty;
     public string DescriptionAr { get; init; } = string.Empty;
@@ -135,9 +138,36 @@ public class ServiceHistoryEntry
     public string Module { get; set; } = string.Empty;
     public string Operation { get; set; } = string.Empty;
     public string Device { get; set; } = "-";
-    public string Status { get; set; } = "Success";
+    public string Status { get; set; } = "Completed";
     public string Duration { get; set; } = "0s";
     public string FormattedDate => Timestamp.ToString("yyyy-MM-dd HH:mm:ss");
+}
+
+public class DevicePreset
+{
+    public string Brand { get; init; } = string.Empty;
+    public string Model { get; init; } = string.Empty;
+    public string Chipset { get; init; } = string.Empty;
+    public OperationModule TargetModule { get; init; }
+    public string MemoryType { get; init; } = "UFS";
+    public string Fdl1Addr { get; init; } = "0x5000";
+    public string Fdl2Addr { get; init; } = "0x9efffe00";
+    public string LoaderKeyword { get; init; } = string.Empty;
+    public string ConnectionMethod { get; init; } = string.Empty;
+}
+
+public class AndroidPackageItem
+{
+    public string PackageName { get; init; } = string.Empty;
+    public string ApkPath { get; init; } = string.Empty;
+    public string Category { get; init; } = "User";
+}
+
+public class DiagnosticItem
+{
+    public string Category { get; init; } = string.Empty;
+    public string Label { get; init; } = string.Empty;
+    public string Value { get; init; } = string.Empty;
 }
 
 public class CommandResult

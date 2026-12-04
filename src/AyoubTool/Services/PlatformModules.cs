@@ -1062,4 +1062,168 @@ public class PlatformModulesService
         string cmd = $"r l_fixnv1 \"{nv1}\" r l_fixnv2 \"{nv2}\" r prodnv \"{prod}\"";
         await SpdExecuteOperationAsync(fdl1Path, fdl1Addr, fdl2Path, fdl2Addr, cmd, log, progress, ct);
     }
+
+    // =========================================================================
+    // V2.5 WORKSHOP PACKAGE MANAGER & FULL DIAGNOSTICS REPORT
+    // =========================================================================
+    public async Task<List<AndroidPackageItem>> AdbListPackagesAsync(string filterMode, Action<LogLevel, string> log, Action<int> progress, CancellationToken ct)
+    {
+        var list = new List<AndroidPackageItem>();
+        string? adb = RequireEngine("adb", log);
+        if (adb == null) return list;
+
+        string flag = filterMode switch
+        {
+            "User" => "-3",
+            "System" => "-s",
+            "Disabled" => "-d",
+            _ => ""
+        };
+
+        log(LogLevel.Info, $"جاري قراءة قائمة التطبيقات ({filterMode}) عبر ADB...");
+        progress(35);
+        var res = await _runner.RunAsync(adb, $"shell pm list packages -f {flag}".Trim(), (_, _) => { }, null, null, ct);
+        if (res.Success)
+        {
+            foreach (string raw in res.StdOut.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+            {
+                string line = raw.Trim();
+                if (!line.StartsWith("package:")) continue;
+                string body = line["package:".Length..];
+                int eq = body.LastIndexOf('=');
+                if (eq <= 0) continue;
+                string apkPath = body[..eq].Trim();
+                string pkgName = body[(eq + 1)..].Trim();
+                string cat = apkPath.StartsWith("/data/") ? "User" : "System";
+                list.Add(new AndroidPackageItem { PackageName = pkgName, ApkPath = apkPath, Category = cat });
+            }
+            list = list.OrderBy(p => p.PackageName).ToList();
+            log(LogLevel.Success, $"تم تحميل {list.Count} تطبيق من الجهاز.");
+        }
+        else
+        {
+            log(LogLevel.Error, "فشل قراءة قائمة التطبيقات — تأكد من اتصال ADB.");
+        }
+        progress(100);
+        return list;
+    }
+
+    public async Task AdbPackageActionAsync(string action, AndroidPackageItem pkg, Action<LogLevel, string> log, Action<int> progress, CancellationToken ct)
+    {
+        string? adb = RequireEngine("adb", log);
+        if (adb == null) return;
+
+        progress(30);
+        CommandResult res;
+        switch (action)
+        {
+            case "disable":
+                res = await _runner.RunAsync(adb, $"shell pm disable-user --user 0 {pkg.PackageName}", log, null, null, ct);
+                break;
+            case "enable":
+                res = await _runner.RunAsync(adb, $"shell pm enable {pkg.PackageName}", log, null, null, ct);
+                break;
+            case "uninstall":
+                res = await _runner.RunAsync(adb, $"shell pm uninstall -k --user 0 {pkg.PackageName}", log, null, null, ct);
+                break;
+            case "forcestop":
+                res = await _runner.RunAsync(adb, $"shell am force-stop {pkg.PackageName}", log, null, null, ct);
+                break;
+            case "clear":
+                res = await _runner.RunAsync(adb, $"shell pm clear {pkg.PackageName}", log, null, null, ct);
+                break;
+            case "pull":
+                string outDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "AyoubTool_APKs");
+                Directory.CreateDirectory(outDir);
+                string outFile = Path.Combine(outDir, $"{pkg.PackageName}.apk");
+                res = await _runner.RunAsync(adb, $"pull \"{pkg.ApkPath}\" \"{outFile}\"", log, progress, null, ct);
+                if (res.Success) log(LogLevel.Success, $"تم سحب ملف APK إلى: {outFile}");
+                break;
+            default:
+                return;
+        }
+        progress(100);
+        log(res.Success ? LogLevel.Success : LogLevel.Error, res.Success ? $"تمت العملية ({action}) على {pkg.PackageName}." : $"فشلت العملية ({action}).");
+    }
+
+    public async Task<List<DiagnosticItem>> RunFullDiagnosticsAsync(Action<LogLevel, string> log, Action<int> progress, CancellationToken ct)
+    {
+        var items = new List<DiagnosticItem>();
+        string? adb = RequireEngine("adb", log);
+        if (adb == null) return items;
+
+        log(LogLevel.Info, "بدء الفحص الشامل للجهاز (الهاردوير، البطارية، التخزين، الحماية)...");
+        progress(10);
+
+        async Task<string> Prop(string key)
+        {
+            var r = await _runner.RunAsync(adb, $"shell getprop {key}", (_, _) => { }, null, null, ct);
+            return string.IsNullOrWhiteSpace(r.StdOut) ? "-" : r.StdOut.Trim();
+        }
+
+        items.Add(new DiagnosticItem { Category = "Device", Label = "Manufacturer / Brand", Value = $"{await Prop("ro.product.manufacturer")} / {await Prop("ro.product.brand")}" });
+        items.Add(new DiagnosticItem { Category = "Device", Label = "Model / Codename", Value = $"{await Prop("ro.product.model")} ({await Prop("ro.product.device")})" });
+        items.Add(new DiagnosticItem { Category = "Device", Label = "Serial Number", Value = await Prop("ro.serialno") });
+        items.Add(new DiagnosticItem { Category = "Device", Label = "Chipset / ABI", Value = $"{await Prop("ro.board.platform")} | {await Prop("ro.product.cpu.abi")}" });
+        progress(35);
+
+        items.Add(new DiagnosticItem { Category = "System", Label = "Android Version", Value = await Prop("ro.build.version.release") });
+        items.Add(new DiagnosticItem { Category = "System", Label = "Security Patch", Value = await Prop("ro.build.version.security_patch") });
+        items.Add(new DiagnosticItem { Category = "System", Label = "Build / PDA", Value = await Prop("ro.build.display.id") });
+        items.Add(new DiagnosticItem { Category = "System", Label = "Baseband / Modem", Value = await Prop("gsm.version.baseband") });
+        items.Add(new DiagnosticItem { Category = "System", Label = "Active Locale", Value = await Prop("persist.sys.locale") });
+        progress(55);
+
+        items.Add(new DiagnosticItem { Category = "Security", Label = "Verified Boot State", Value = await Prop("ro.boot.verifiedbootstate") });
+        items.Add(new DiagnosticItem { Category = "Security", Label = "Knox / Warranty Bit", Value = await Prop("ro.boot.warranty_bit") });
+        items.Add(new DiagnosticItem { Category = "Security", Label = "CSC Sales Code", Value = await Prop("ro.csc.sales_code") });
+        progress(70);
+
+        // Battery
+        var bat = await _runner.RunAsync(adb, "shell dumpsys battery", (_, _) => { }, null, null, ct);
+        string level = ExtractKeyValue(bat.StdOut, "level:");
+        string tempRaw = ExtractKeyValue(bat.StdOut, "temperature:");
+        string tempC = int.TryParse(tempRaw, out int tVal) ? $"{tVal / 10.0:0.1} °C" : "-";
+        string volt = ExtractKeyValue(bat.StdOut, "voltage:");
+        string health = ExtractKeyValue(bat.StdOut, "health:") switch { "2" => "Good (جيدة)", "3" => "Overheat", "4" => "Dead", "7" => "Cold", var x => x };
+        items.Add(new DiagnosticItem { Category = "Battery", Label = "Battery Level", Value = $"{level}%" });
+        items.Add(new DiagnosticItem { Category = "Battery", Label = "Battery Health", Value = health });
+        items.Add(new DiagnosticItem { Category = "Battery", Label = "Temperature / Voltage", Value = $"{tempC} | {volt} mV" });
+        progress(85);
+
+        // Storage
+        var df = await _runner.RunAsync(adb, "shell df -h /data", (_, _) => { }, null, null, ct);
+        string storageLine = df.StdOut.Split('\n', StringSplitOptions.RemoveEmptyEntries).LastOrDefault()?.Trim() ?? "-";
+        items.Add(new DiagnosticItem { Category = "Storage", Label = "/data Partition Usage", Value = storageLine });
+
+        progress(100);
+        log(LogLevel.Success, $"اكتمل الفحص الشامل ({items.Count} مؤشر) — يمكنك الآن تصدير تقرير الزبون.");
+        return items;
+    }
+
+    public static string ExportDiagnosticsHtmlReport(IEnumerable<DiagnosticItem> items, string outPath)
+    {
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("<!DOCTYPE html><html lang='ar' dir='rtl'><head><meta charset='utf-8'><title>تقرير فحص الجهاز — مركز الأيوبي للاتصالات</title>");
+        sb.AppendLine("<style>body{font-family:'Segoe UI',Tahoma,sans-serif;background:#080B14;color:#F1F5F9;margin:0;padding:28px}.card{max-width:860px;margin:auto;background:#111827;border:1px solid #24324A;border-radius:16px;padding:28px}.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #17D5FF;padding-bottom:14px;margin-bottom:20px}h1{margin:0;font-size:22px;color:#17D5FF}.sub{color:#94A3B8;font-size:13px}table{width:100%;border-collapse:collapse}th,td{padding:10px 12px;border-bottom:1px solid #1E293B;text-align:right;font-size:13.5px}th{background:#0D1422;color:#17D5FF}.cat{color:#7854FF;font-weight:700}.ftr{margin-top:20px;font-size:12px;color:#94A3B8;display:flex;justify-content:space-between}@media print{body{background:#fff;color:#000}.card{border:1px solid #ccc;background:#fff}th{background:#eee;color:#000}h1,.cat{color:#000}}</style></head><body>");
+        sb.AppendLine("<div class='card'><div class='hdr'><div><h1>تقرير فحص وصيانة الجهاز — Ayoub Tool</h1><div class='sub'>مركز الأيوبي للاتصالات | الجيزة، درعا | ayoub-alkhatib.netlify.app</div></div>");
+        sb.AppendLine($"<div class='sub'>التاريخ: {DateTime.Now:yyyy-MM-dd HH:mm}</div></div>");
+        sb.AppendLine("<table><thead><tr><th>الفئة</th><th>المؤشر</th><th>القيمة</th></tr></thead><tbody>");
+        foreach (var it in items)
+            sb.AppendLine($"<tr><td class='cat'>{System.Net.WebUtility.HtmlEncode(it.Category)}</td><td>{System.Net.WebUtility.HtmlEncode(it.Label)}</td><td dir='ltr'>{System.Net.WebUtility.HtmlEncode(it.Value)}</td></tr>");
+        sb.AppendLine("</tbody></table><div class='ftr'><span>تم التوليد تلقائياً بواسطة Ayoub Tool v2.5</span><span>واتساب المركز: +963 954 286 009</span></div></div></body></html>");
+        File.WriteAllText(outPath, sb.ToString(), System.Text.Encoding.UTF8);
+        return outPath;
+    }
+
+    private static string ExtractKeyValue(string text, string key)
+    {
+        foreach (string line in text.Split('\n'))
+        {
+            int idx = line.IndexOf(key, StringComparison.OrdinalIgnoreCase);
+            if (idx >= 0) return line[(idx + key.Length)..].Trim();
+        }
+        return "-";
+    }
+
 }

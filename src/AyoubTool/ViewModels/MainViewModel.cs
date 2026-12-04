@@ -46,6 +46,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
     private readonly ArabizationService _arabization;
     private readonly PlatformModulesService _modules;
     private readonly WorkshopHistoryService _historyService;
+    private readonly DevicePresetsService _presetsService;
 
     private CancellationTokenSource? _activeCts;
     private OperationModule _activeModule = OperationModule.AdbFastboot;
@@ -107,6 +108,23 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
     public ObservableCollection<PartitionItem> QcomPartitions { get; } = new();
     public ObservableCollection<PartitionItem> HuaweiPartitions { get; } = new();
     public ObservableCollection<PartitionItem> SpdPartitions { get; } = new();
+    public ObservableCollection<DevicePreset> FilteredPresets { get; } = new();
+    public ObservableCollection<AndroidPackageItem> FilteredPackages { get; } = new();
+    public ObservableCollection<DiagnosticItem> DiagnosticResults { get; } = new();
+    private readonly System.Collections.Generic.List<AndroidPackageItem> _allPackages = new();
+    public string[] PackageFilterModes { get; } = { "User", "All", "System", "Disabled" };
+
+    private string _presetSearchQuery = string.Empty;
+    public string PresetSearchQuery { get => _presetSearchQuery; set { _presetSearchQuery = value; OnPropertyChanged(); ApplyPresetFilter(); } }
+    private DevicePreset? _selectedPreset;
+    public DevicePreset? SelectedPreset { get => _selectedPreset; set { _selectedPreset = value; OnPropertyChanged(); } }
+
+    private string _packageFilterMode = "User";
+    public string PackageFilterMode { get => _packageFilterMode; set { _packageFilterMode = value; OnPropertyChanged(); } }
+    private string _packageSearchQuery = string.Empty;
+    public string PackageSearchQuery { get => _packageSearchQuery; set { _packageSearchQuery = value; OnPropertyChanged(); ApplyPackageFilter(); } }
+    private AndroidPackageItem? _selectedPackage;
+    public AndroidPackageItem? SelectedPackage { get => _selectedPackage; set { _selectedPackage = value; OnPropertyChanged(); } }
 
     public string[] StandardPartitions { get; } = { "boot", "init_boot", "recovery", "vbmeta", "vendor_boot", "dtbo", "system", "vendor", "super" };
     public string[] ArabicLocales { get; } = { "ar-SA", "ar-SY", "ar-EG", "ar-AE", "ar-JO" };
@@ -121,6 +139,8 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
         _arabization = new ArabizationService(_runner, _engines);
         _modules = new PlatformModulesService(_runner, _engines, _serialAt, _arabization);
         _historyService = new WorkshopHistoryService();
+        _presetsService = new DevicePresetsService();
+        ApplyPresetFilter();
 
         foreach (var e in _engines.Catalog) Engines.Add(e);
         foreach (var d in _engines.Drivers) Drivers.Add(d);
@@ -136,7 +156,7 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
         };
         _monitor.StartHotPlugMonitor();
 
-        AddLog(LogLevel.Success, "مرحباً بك في Ayoub Tool v2.0.0 — منظومة أيوب الخطيب للسوفت وير (ayoub-alkhatib.netlify.app)");
+        AddLog(LogLevel.Success, "مرحباً بك في Ayoub Tool v2.5.0 — منظومة أيوب الخطيب للسوفت وير (ayoub-alkhatib.netlify.app)");
         AddLog(LogLevel.Info, "مراقب USB اللحظي نشط، وتم تحميل الأقسام السبعة وفاحص سلامة الفلاشات وسجل الورشة.");
         _ = RefreshDevicesAsync();
     }
@@ -302,6 +322,12 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
     public ICommand OpenEngineUrlCommand { get; private set; } = null!;
     public ICommand ExportHistoryCsvCommand { get; private set; } = null!;
     public ICommand ClearHistoryCommand { get; private set; } = null!;
+    public ICommand ApplyPresetCommand { get; private set; } = null!;
+    public ICommand OpenLoadersFolderCommand { get; private set; } = null!;
+    public ICommand ScanPackagesCommand { get; private set; } = null!;
+    public ICommand PackageActionCommand { get; private set; } = null!;
+    public ICommand RunDiagnosticsCommand { get; private set; } = null!;
+    public ICommand ExportDiagnosticsHtmlCommand { get; private set; } = null!;
 
     private static void SwitchLanguageDictionary(bool arabic)
     {
@@ -526,6 +552,61 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
                 _historyService.Save(WorkshopHistory);
             }
         });
+
+        // v2.5 Device Presets & Loaders
+        ApplyPresetCommand = new RelayCommand(_ => ApplySelectedPreset());
+        OpenLoadersFolderCommand = new RelayCommand(_ => EngineManagerService.OpenUrl(_presetsService.LoadersDir));
+
+        // v2.5 ADB Package Manager
+        ScanPackagesCommand = new RelayCommand(_ => RunSafeAsync("Packages", $"فحص التطبيقات ({PackageFilterMode})", async ct =>
+        {
+            var found = await _modules.AdbListPackagesAsync(PackageFilterMode, AddLog, SetProgress, ct);
+            Application.Current?.Dispatcher.Invoke(() =>
+            {
+                _allPackages.Clear();
+                _allPackages.AddRange(found);
+                ApplyPackageFilter();
+            });
+        }));
+
+        PackageActionCommand = new RelayCommand(p =>
+        {
+            if (SelectedPackage == null)
+            {
+                AddLog(LogLevel.Warning, "اختر تطبيقاً من الجدول أولاً.");
+                return;
+            }
+            string act = p?.ToString() ?? "disable";
+            if (act is "uninstall" or "clear" && !ConfirmDanger("تأكيد العملية", $"تأكيد تنفيذ ({act}) على الحزمة {SelectedPackage.PackageName}؟"))
+                return;
+            var target = SelectedPackage;
+            RunSafeAsync("Packages", $"{act}: {target.PackageName}", ct => _modules.AdbPackageActionAsync(act, target, AddLog, SetProgress, ct));
+        });
+
+        // v2.5 Full Diagnostics & Printable Customer Report
+        RunDiagnosticsCommand = new RelayCommand(_ => RunSafeAsync("Diagnostics", "فحص شامل للجهاز", async ct =>
+        {
+            var results = await _modules.RunFullDiagnosticsAsync(AddLog, SetProgress, ct);
+            Application.Current?.Dispatcher.Invoke(() =>
+            {
+                DiagnosticResults.Clear();
+                foreach (var r in results) DiagnosticResults.Add(r);
+            });
+        }));
+
+        ExportDiagnosticsHtmlCommand = new RelayCommand(_ =>
+        {
+            if (DiagnosticResults.Count == 0)
+            {
+                AddLog(LogLevel.Warning, "قم بتشغيل الفحص الشامل أولاً قبل تصدير التقرير.");
+                return;
+            }
+            string dir = CreateBackupFolder("Customer_Report");
+            string htmlFile = Path.Combine(dir, $"Ayoubi_Report_{DateTime.Now:yyyyMMdd_HHmmss}.html");
+            PlatformModulesService.ExportDiagnosticsHtmlReport(DiagnosticResults, htmlFile);
+            AddLog(LogLevel.Success, $"تم إنشاء تقرير الزبون وفتحه للطباعة: {htmlFile}");
+            EngineManagerService.OpenUrl(htmlFile);
+        });
     }
 
     private static string CreateBackupFolder(string prefix)
@@ -738,4 +819,61 @@ public class MainViewModel : INotifyPropertyChanged, IDisposable
     public event PropertyChangedEventHandler? PropertyChanged;
     protected void OnPropertyChanged([CallerMemberName] string? name = null) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+
+    private void ApplyPresetFilter()
+    {
+        string q = _presetSearchQuery?.Trim() ?? string.Empty;
+        FilteredPresets.Clear();
+        foreach (var p in _presetsService.Presets)
+        {
+            if (string.IsNullOrEmpty(q) ||
+                p.Brand.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                p.Model.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                p.Chipset.Contains(q, StringComparison.OrdinalIgnoreCase))
+            {
+                FilteredPresets.Add(p);
+            }
+        }
+    }
+
+    private void ApplyPackageFilter()
+    {
+        string q = _packageSearchQuery?.Trim() ?? string.Empty;
+        FilteredPackages.Clear();
+        foreach (var pkg in _allPackages)
+        {
+            if (string.IsNullOrEmpty(q) || pkg.PackageName.Contains(q, StringComparison.OrdinalIgnoreCase))
+                FilteredPackages.Add(pkg);
+        }
+    }
+
+    private void ApplySelectedPreset()
+    {
+        if (SelectedPreset == null)
+        {
+            AddLog(LogLevel.Warning, "اختر موديلاً من القائمة أولاً.");
+            return;
+        }
+        var p = SelectedPreset;
+        QcomMemoryType = p.MemoryType;
+        SpdFdl1Addr = p.Fdl1Addr;
+        SpdFdl2Addr = p.Fdl2Addr;
+
+        string? localLoader = _presetsService.FindLocalLoader(p.LoaderKeyword);
+        if (!string.IsNullOrEmpty(localLoader))
+        {
+            if (p.TargetModule == OperationModule.MediaTek) MtkLoaderPath = localLoader;
+            else if (p.TargetModule == OperationModule.Qualcomm) QcomLoaderPath = localLoader;
+            AddLog(LogLevel.Success, $"تم تحميل اللودر المحلي تلقائياً: {Path.GetFileName(localLoader)}");
+        }
+        else
+        {
+            AddLog(LogLevel.Info, $"تلميح: ضع ملف اللودر المحتوي على '{p.LoaderKeyword}' داخل مجلد اللودرات المحلي ليتم تحميله تلقائياً مستقبلاً.");
+        }
+
+        AddLog(LogLevel.Success, $"تم تطبيق إعدادات: {p.Brand} {p.Model} ({p.Chipset}) | الذاكرة: {p.MemoryType}");
+        AddLog(LogLevel.Info, $"طريقة التوصيل: {p.ConnectionMethod}");
+        ActiveModule = p.TargetModule;
+    }
+
 }
