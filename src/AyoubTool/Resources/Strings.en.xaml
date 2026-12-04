@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="AppSubtitle">Ayoub Al-Khatib Servicing Suite — ayoub-alkhatib.netlify.app</sys:String>
+    <sys:String x:Key="ConnectedDeviceLabel">Device:</sys:String>
+    <sys:String x:Key="BtnRefreshPorts">🔄 Refresh</sys:String>
+    <sys:String x:Key="BtnWebsite">🌐 Website</sys:String>
+    <sys:String x:Key="SidebarHeader">SERVICING MODULES</sys:String>
+    <sys:String x:Key="NavAdb">📱  ADB &amp; Fastboot</sys:String>
+    <sys:String x:Key="NavSamsung">🔷  Samsung</sys:String>
+    <sys:String x:Key="NavXiaomi">🟠  Xiaomi</sys:String>
+    <sys:String x:Key="NavHuawei">🔴  Huawei / Honor</sys:String>
+    <sys:String x:Key="NavMtk">🟡  MediaTek (MTK)</sys:String>
+    <sys:String x:Key="NavQcom">🔵  Qualcomm (EDL)</sys:String>
+    <sys:String x:Key="NavSpd">🟣  SPD / Unisoc</sys:String>
+    <sys:String x:Key="NavTools">⚙️  Engines &amp; Drivers</sys:String>
+    <sys:String x:Key="NavHistory">📋  Workshop History</sys:String>
+    <sys:String x:Key="ConsoleTitle">Live Operation Console</sys:String>
+    <sys:String x:Key="BtnSaveLog">Save</sys:String>
+    <sys:String x:Key="BtnClearLog">Clear</sys:String>
+    <sys:String x:Key="BtnStopOp">⛔ Abort Active Operation</sys:String>
+    <sys:String x:Key="HotPlugBadge">USB Hot-Plug: Active ●</sys:String>
+    <sys:String x:Key="FooterBrand">Ayoub Tool v2.0 Official | Ayoub Al-Khatib — Al-Ayoubi Center</sys:String>
+</ResourceDictionary>

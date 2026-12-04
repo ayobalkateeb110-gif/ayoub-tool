@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>AyoubTool</AssemblyName>
+    <RootNamespace>AyoubTool</RootNamespace>
+    <ApplicationIcon>Assets\app_icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>2.0.0</Version>
+    <Authors>Ayoub Al-Khatib — Al-Ayoubi Communications Center</Authors>
+    <Company>Al-Ayoubi Communications Center</Company>
+    <Product>Ayoub Tool</Product>
+    <Description>Integrated Mobile Software Servicing Suite (ADB/Fastboot, Samsung, Xiaomi, Huawei, MTK, Qualcomm, SPD)</Description>
+    <Copyright>Copyright © 2026 Ayoub Al-Khatib (ayoub-alkhatib.netlify.app)</Copyright>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
+    <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app_icon.png" />
+    <Resource Include="Assets\app_icon.ico" />
+  </ItemGroup>
+
+</Project>
